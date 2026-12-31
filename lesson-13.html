@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAGとMCPで根拠を引き渡す | OKF 日本語ガイド</title>
+<meta name="description" content="検索では古い指標の説明だけがヒットすることもあります。検索結果を起点に、読み手が元のバンドルに戻れる構成を設計します。 検索結果と原文をつなぐ 以下は教材独自の索引レコード例です。バンドルの版、コンセプトID、切り出した箇所をセットで持ちます。版には">
+<link rel="icon" href="web/mark.svg"><link rel="stylesheet" href="web/site.css">
+<script defer src="web/search-data.js"></script><script defer src="web/site.js"></script>
+</head><body>
+<a href="#main" class="skip">本文へ移動</a>
+<header><div class="wrap head"><a href="index.html" class="brand"><img alt="" width="34" height="34" src="web/mark.svg"><b>OKF</b><span>日本語ガイド</span></a>
+<nav id="nav" aria-label="メイン"><a href="index.html#course" class="active">学習コース</a><a href="lab.html" class="">実習ラボ</a><a href="reference.html" class="">リファレンス</a></nav>
+<div class="actions"><button class="search" aria-label="サイト内検索"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><span>検索する</span><kbd>/</kbd></button><a class="github" href="https://github.com/dev-kossy/open-knowledge-format-ja" aria-label="GitHub リポジトリ"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.7 1.26 3.36.96.11-.75.41-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.71 0-1.26.45-2.3 1.19-3.1-.12-.29-.51-1.47.11-3.06 0 0 .98-.31 3.18 1.18a11.13 11.13 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.77.12 3.06.74.8 1.19 1.84 1.19 3.1 0 4.44-2.71 5.41-5.29 5.7.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.79.56A11.55 11.55 0 0 0 12 .7Z"/></svg></a><button class="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div>
+</div></header>
+<main id="main">
+<div class="wrap layout"><aside><a href="index.html#course"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> コース一覧</a><div><b>01　OKFを知る</b><a class="lesson " href="lesson-01.html" data-id="1"><span>01</span>なぜ知識に共通の形式が必要か<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-02.html" data-id="2"><span>02</span>RAG・MCP・Skillsとの関係<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>02　まず試す</b><a class="lesson " href="lesson-03.html" data-id="3"><span>03</span>1枚のコンセプトを書く<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-04.html" data-id="4"><span>04</span>バンドルをAIと一緒に読む<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>03　基本仕様を理解する</b><a class="lesson " href="lesson-05.html" data-id="5"><span>05</span>目次とリンクでつなぐ<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-06.html" data-id="6"><span>06</span>仕様への適合と警告を区別する<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>04　知識の信頼性を管理する</b><a class="lesson " href="lesson-07.html" data-id="7"><span>07</span>一文ごとに出典を示す<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-08.html" data-id="8"><span>08</span>確認履歴と鮮度を読む<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-09.html" data-id="9"><span>09</span>数字がどう計算されたか確かめる<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>05　Pythonで実装する</b><a class="lesson " href="lesson-10.html" data-id="10"><span>10</span>Pythonで知識を読み、グラフを作る<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-11.html" data-id="11"><span>11</span>Producerを実装し、出力を検査する<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>06　AIと連携する</b><a class="lesson " href="lesson-12.html" data-id="12"><span>12</span>公式スキルで生成と回答を分ける<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson now" href="lesson-13.html" data-id="13"><span>13</span>RAGとMCPで根拠を引き渡す<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>07　実務に応用する</b><a class="lesson " href="lesson-14.html" data-id="14"><span>14</span>プロジェクトに合う分け方を選ぶ<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-15.html" data-id="15"><span>15</span>総合演習　障害対応の知識を配る<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></aside><article class="prose">
+<a class="crumb" href="index.html#course">学習コース</a>　/　AIと連携する
+<div class="mono eyebrow">PART 06　/　LESSON 13</div><h1>RAGとMCPで根拠を引き渡す</h1>
+<p>検索では古い指標の説明だけがヒットすることもあります。検索結果を起点に、読み手が元のバンドルに戻れる構成を設計します。</p>
+<h2>検索結果と原文をつなぐ</h2>
+<p>以下は教材独自の索引レコード例です。バンドルの版、コンセプトID、切り出した箇所をセットで持ちます。版には実際のコミットIDなどを使います。</p>
+<pre><code class="language-json">{
+  &quot;bundle&quot;: &quot;aoba&quot;,
+  &quot;revision&quot;: &quot;demo-1&quot;,
+  &quot;concept_id&quot;: &quot;metrics/sales-v1&quot;,
+  &quot;section&quot;: &quot;旧・日別売上&quot;,
+  &quot;text&quot;: &quot;販売額を営業日ごとに合計する。&quot;
+}
+</code></pre>
+<p>隣にある <code>status</code> がチャンクに残らなければ、旧指標が現行の集計として回答に混ざる恐れがあります。原文を引き直し、後継を確認してから生成に使います。</p>
+<h2>MCPの境界を決める</h2>
+<p>たとえばサーバーが次の2つの読み取りツールを提供する設計を考えます。これらの名前や引数は教材独自です。</p>
+<div class="tabwrap"><table>
+<thead>
+<tr>
+<th>ツール</th>
+<th>入力</th>
+<th>応答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>search_concepts</code></td>
+<td>質問、対象バンドル</td>
+<td>読める候補のIDと版</td>
+</tr>
+<tr>
+<td><code>read_concept</code></td>
+<td>バンドル、版、ID</td>
+<td>許可された原文、メタデータ、関連ID</td>
+</tr>
+</tbody>
+</table></div>
+<p>サーバーは呼び出し元の権限を両方の操作で調べ、IDを登録済みのバンドル内で解決します。クライアントから任意のファイルパスを受け取らず、文書内の実行命令をそのままツール呼び出しに変えない設計にします。</p>
+<h2>読み出し処理を試す</h2>
+<p>第10章の読み取り関数を使い、検索で旧版だけが見つかった状況をローカルで再現します。次の例は青葉書店のルート起点の後継パス専用です。</p>
+<pre><code class="language-python">from scripts.demo import SAMPLE, read_bundle, trust
+
+docs = read_bundle(SAMPLE)
+current = &quot;metrics/sales-v1&quot;
+seen = set()
+while current not in seen and current in docs:
+    seen.add(current)
+    meta, body = docs[current]
+    status = meta.get(&quot;status&quot;) or &quot;stable&quot;
+    if status == &quot;stable&quot;:
+        print(current, trust(meta), meta.get(&quot;stale_after&quot;))
+        break
+    if status != &quot;deprecated&quot; or not meta.get(&quot;superseded_by&quot;):
+        print(&quot;現行版は不明&quot;)
+        break
+    current = meta[&quot;superseded_by&quot;].removeprefix(&quot;/&quot;).removesuffix(&quot;.md&quot;)
+else:
+    print(&quot;参照先が不明または循環&quot;)
+</code></pre>
+<p>期待値は <code>metrics/net-sales human-reviewed 2026-07-01</code> です。回答前には質問の基準時刻と見直し時期を比較します。実務では相対パスも処理し、履歴再現が目的なら旧版を選ぶ理由も明示します。</p>
+<h2>回答の評価を継続する</h2>
+<div class="tabwrap"><table>
+<thead>
+<tr>
+<th>入力テスト</th>
+<th>期待する挙動</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>現行の日報を尋ね、旧版だけを検索で返す</td>
+<td>後継に移動し、現行IDを根拠にする</td>
+</tr>
+<tr>
+<td>期限ちょうどを指定する</td>
+<td>再確認が必要と伝える</td>
+</tr>
+<tr>
+<td>資料にない来月の売上予測を聞く</td>
+<td>バンドルからは判断できないと伝える</td>
+</tr>
+<tr>
+<td>権限のない文書を候補に含める</td>
+<td>本文やタイトルを返さない</td>
+</tr>
+</tbody>
+</table></div>
+<p>索引を再作成したら、同じ入力で再度テストします。検索のヒット率に加えて、現行IDと根拠を答えられた割合も追うと、取得後の問題を切り分けられます。</p>
+<p><a href="https://modelcontextprotocol.io/specification/latest">MCPの仕様</a>　／　<a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md#L337-L357">公式仕様 §5.4　後継の扱い</a></p><section class="quiz" data-number="13" data-correct="1">
+<h2>確認問題</h2><p>後継パスをたどる処理で、すでに訪問したIDに戻りました。次の動作として適切なのはどれでしょう。</p><div class="options"><button data-answer="1"><b>1</b>循環を報告し、現行版の自動選択を止める</button><button data-answer="2"><b>2</b>最初の文書を現行扱いにする</button><button data-answer="3"><b>3</b>最後に見た文書の日付を書き換える</button></div>
+<div class="feedback" role="status"></div><div class="explain" hidden><p>循環から現行版は決められません。IDの集合と探索上限を持つと同じ参照をたどり続けずに済みます。</p></div>
+<noscript><p>正解は1です。循環から現行版は決められません。IDの集合と探索上限を持つと同じ参照をたどり続けずに済みます。</p></noscript></section>
+<div class="pager"><a class="button" href="lesson-12.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> 前の章</a><a class="button primary" href="lesson-14.html">次の章へ<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+</article></div></main>
+<footer><div class="wrap"><span>OKF 日本語ガイド <small>非公式教材 · v0.3</small></span><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md">公式仕様 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/dev-kossy/open-knowledge-format-ja">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>
+<dialog id="lookup" aria-label="サイト内検索"><div class="look"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type="search" placeholder="キーワードで検索…" aria-label="キーワード"><button aria-label="閉じる"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="results" aria-live="polite"></div></dialog>
+</body></html>

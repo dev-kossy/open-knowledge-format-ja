@@ -30,6 +30,12 @@ Markdown、YAML、Git、プログラミングの基礎を前提とします。OK
 
 初めての方は第1部から、動く例を見たい方は第2部から進めてください。教材中の例と運用上の提案は、公式仕様で定められた要件と区別して説明します。
 
+### 目的から選ぶ
+
+- [第1章から学ぶ](https://dev-kossy.github.io/open-knowledge-format-ja/lesson-01.html) · [第2部のクイックスタート](https://dev-kossy.github.io/open-knowledge-format-ja/lesson-03.html)
+- [ブラウザで実習する](https://dev-kossy.github.io/open-knowledge-format-ja/lab.html) · [リファレンスで仕様を調べる](https://dev-kossy.github.io/open-knowledge-format-ja/reference.html)
+- [GitHubで原稿を読む](lessons/01.md) · [Pythonの実装例](scripts/demo.py) · [総合演習](lessons/15.md)
+
 ## 第2部以降で使う演習データ
 
 「同じ売上という言葉でも、返金を差し引くかによって答えが変わる」という問題を題材に、指標の意味、根拠、実行するSQLを別々に記述してリンクします。[青葉書店のサンプル](examples/aoba/index.md)はその完成例です。データ、人物、確認履歴はすべて架空です。
@@ -47,6 +53,20 @@ python3 -m venv .venv
 
 演習日時を固定すると11ファイル、エラー・警告ともに0件です。計算結果は1,700円です。Windowsでは `.venv/bin/python` を `.venv\Scripts\python.exe` に置き換えます。
 
+## 教材を編集する
+
+本文は [lessons/](lessons/) のMarkdown、表示と動作は [web/](web/) にあります。原稿の更新後は、上記の仮想環境で次のコマンドを実行します。各章の「確認問題」以下の選択肢と解説からクイズが生成されます。
+
+```bash
+.venv/bin/python scripts/build.py
+.venv/bin/python scripts/check.py
+.venv/bin/python -m http.server 8000 --bind 127.0.0.1
+```
+
+[ローカルのトップページ](http://127.0.0.1:8000/)を確認し、生成されたHTMLと検索データも一緒にコミットします。GitHub Pagesの公開元は `gh-pages` のルートです。公開時は確認済みの `main` と同じコミットまで `gh-pages` を進めます。グラフは第4章の公式生成物を教材用に調整した静的なスナップショットです。サンプルが変わったらグラフも再確認します。
+
 ## 参照元とライセンス
 
 [公式リポジトリ](https://github.com/open-knowledge-format/open-knowledge-format)の [dfef2d1](https://github.com/open-knowledge-format/open-knowledge-format/tree/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1) を参照しています。[検証ツール](third_party/okf/validate.py)は同版の `skills/okf-generate/scripts/validate.py` を変更せず収録しています。Copyright 2026 Google LLC. [Apache License 2.0](third_party/okf/LICENSE.md) が適用されます。
+
+[グラフ](visualizer.html)は同じ版の公式ビューアの生成結果をもとに、日本語の操作項目、レイアウト、配色、内部リンク、依存ライブラリの参照を変更しています。上記のApache License 2.0が適用されます。表示には [Cytoscape.js 3.28.1](third_party/cytoscape/LICENSE) と [Marked 12.0.0](third_party/marked/LICENSE.md) を同梱しています。

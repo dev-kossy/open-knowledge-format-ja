@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>なぜ知識に共通の形式が必要か | OKF 日本語ガイド</title>
+<meta name="description" content="AIエージェントに「このAPIは何回まで再試行してよい？」と尋ねます。検索で見つかった設計メモは「3回」、最新の運用手順は「1回」。両方に「再試行」と書かれています。読み手はどちらを使えばよいでしょうか。 検索した後に残る問題 資料が見つかることと、">
+<link rel="icon" href="web/mark.svg"><link rel="stylesheet" href="web/site.css">
+<script defer src="web/search-data.js"></script><script defer src="web/site.js"></script>
+</head><body>
+<a href="#main" class="skip">本文へ移動</a>
+<header><div class="wrap head"><a href="index.html" class="brand"><img alt="" width="34" height="34" src="web/mark.svg"><b>OKF</b><span>日本語ガイド</span></a>
+<nav id="nav" aria-label="メイン"><a href="index.html#course" class="active">学習コース</a><a href="lab.html" class="">実習ラボ</a><a href="reference.html" class="">リファレンス</a></nav>
+<div class="actions"><button class="search" aria-label="サイト内検索"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><span>検索する</span><kbd>/</kbd></button><a class="github" href="https://github.com/dev-kossy/open-knowledge-format-ja" aria-label="GitHub リポジトリ"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.7 1.26 3.36.96.11-.75.41-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.71 0-1.26.45-2.3 1.19-3.1-.12-.29-.51-1.47.11-3.06 0 0 .98-.31 3.18 1.18a11.13 11.13 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.77.12 3.06.74.8 1.19 1.84 1.19 3.1 0 4.44-2.71 5.41-5.29 5.7.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.79.56A11.55 11.55 0 0 0 12 .7Z"/></svg></a><button class="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div>
+</div></header>
+<main id="main">
+<div class="wrap layout"><aside><a href="index.html#course"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> コース一覧</a><div><b>01　OKFを知る</b><a class="lesson now" href="lesson-01.html" data-id="1"><span>01</span>なぜ知識に共通の形式が必要か<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-02.html" data-id="2"><span>02</span>RAG・MCP・Skillsとの関係<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>02　まず試す</b><a class="lesson " href="lesson-03.html" data-id="3"><span>03</span>1枚のコンセプトを書く<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-04.html" data-id="4"><span>04</span>バンドルをAIと一緒に読む<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>03　基本仕様を理解する</b><a class="lesson " href="lesson-05.html" data-id="5"><span>05</span>目次とリンクでつなぐ<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-06.html" data-id="6"><span>06</span>仕様への適合と警告を区別する<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>04　知識の信頼性を管理する</b><a class="lesson " href="lesson-07.html" data-id="7"><span>07</span>一文ごとに出典を示す<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-08.html" data-id="8"><span>08</span>確認履歴と鮮度を読む<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-09.html" data-id="9"><span>09</span>数字がどう計算されたか確かめる<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>05　Pythonで実装する</b><a class="lesson " href="lesson-10.html" data-id="10"><span>10</span>Pythonで知識を読み、グラフを作る<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-11.html" data-id="11"><span>11</span>Producerを実装し、出力を検査する<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>06　AIと連携する</b><a class="lesson " href="lesson-12.html" data-id="12"><span>12</span>公式スキルで生成と回答を分ける<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-13.html" data-id="13"><span>13</span>RAGとMCPで根拠を引き渡す<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>07　実務に応用する</b><a class="lesson " href="lesson-14.html" data-id="14"><span>14</span>プロジェクトに合う分け方を選ぶ<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-15.html" data-id="15"><span>15</span>総合演習　障害対応の知識を配る<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></aside><article class="prose">
+<a class="crumb" href="index.html#course">学習コース</a>　/　OKFを知る
+<div class="mono eyebrow">PART 01　/　LESSON 01</div><h1>なぜ知識に共通の形式が必要か</h1>
+<p>AIエージェントに「このAPIは何回まで再試行してよい？」と尋ねます。検索で見つかった設計メモは「3回」、最新の運用手順は「1回」。両方に「再試行」と書かれています。読み手はどちらを使えばよいでしょうか。</p>
+<h2>検索した後に残る問題</h2>
+<p>資料が見つかることと、根拠を確認して使えることには距離があります。仮にファイルの更新日が新しくても、直したのは誤字だけかもしれません。古い手順は障害の再現に必要で、削除もできません。</p>
+<p>ここで、手順を管理するアプリや検索エンジンを入れ替えても残したい情報を考えます。</p>
+<div class="tabwrap"><table>
+<thead>
+<tr>
+<th>読み手の疑問</th>
+<th>ファイルに残したい情報</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>これは手順か、設計メモか</td>
+<td>種類と概要</td>
+</tr>
+<tr>
+<td>何を根拠に、誰が確認したか</td>
+<td>出典と確認の記録</td>
+</tr>
+<tr>
+<td>古い手順に代わるものは何か</td>
+<td>廃止の状態と後継へのリンク</td>
+</tr>
+<tr>
+<td>いつ再確認するのか</td>
+<td>見直し時期</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Open Knowledge Format（OKF）</strong> は、データやシステムについての知識を共有する公開仕様です。このような情報を、YAMLフロントマターとMarkdown本文を持つファイルに記録し、ディレクトリ単位で配布します。</p>
+<h2>古い手順をどう表すか</h2>
+<p>たとえば <code>playbooks/retry-v1.md</code> を開いてみます。以下はこの教材で作った仮のAPIの例です。</p>
+<pre><code class="language-markdown">---
+type: Playbook
+title: 旧版の再試行手順
+status: deprecated
+superseded_by: /playbooks/retry.md
+---
+
+旧クライアントでは最大3回まで再試行した。
+現行の手順は[改訂版](retry.md)を参照する。
+</code></pre>
+<p>上の2本の区切り線に挟まれた部分がフロントマターです。ツールは <code>status</code> から廃止を判定し、<code>superseded_by</code> から後継を探せます。人は本文から、古い記述がなぜ残っているかを読めます。</p>
+<h2>書き手と読み手を分ける</h2>
+<p>OKFでは知識の1単位を <strong>コンセプト</strong>、それをまとめたディレクトリを <strong>バンドル</strong> と呼びます。同じファイルを、異なるプログラムで利用できます。</p>
+<div class="tabwrap"><table>
+<thead>
+<tr>
+<th>役割</th>
+<th>例</th>
+<th>入出力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Producer（作り手）</td>
+<td>開発者、生成AI、カタログのエクスポーター</td>
+<td>元資料からコンセプトを書く</td>
+</tr>
+<tr>
+<td>Bundle（配布単位）</td>
+<td>Gitリポジトリ内の1フォルダ</td>
+<td>文書と参照先を保持する</td>
+</tr>
+<tr>
+<td>Consumer（読み手）</td>
+<td>検索索引、ビューア、回答エージェント</td>
+<td>文書を読み、関係や状態を解釈する</td>
+</tr>
+</tbody>
+</table></div>
+<p>専用サーバーや特定のLLMは不要です。変更はGitの差分としてレビューでき、別の環境にはフォルダごとコピーできます。</p>
+<h2>導入するかを判断する</h2>
+<p>運用手順の移行や複数チームによる再利用のように、書き手と読み手が変わっても意味と根拠を引き継ぎたいときに向いています。一方、即時の権限判定、全文検索、内容の正しさの保証には、それぞれ別の仕組みが要ります。1人だけが読む短いメモなら、管理する項目が増えるコストも考えましょう。</p>
+<p><strong>設計演習</strong>　手元の文書を1つ選び、別のチームが半年後に使うときに迷う点を挙げてください。「今も使えるか」なら状態、「何を根拠にしたか」なら出典を加える、というように疑問から項目を決めます。</p>
+<p><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md#L13-L72">公式仕様 §1–2　目的と用語</a></p><section class="quiz" data-number="1" data-correct="2">
+<h2>確認問題</h2><p>古い手順を障害分析用に残し、現行手順に誘導したいとき、最も意図が明確なのはどれでしょう。</p><div class="options"><button data-answer="1"><b>1</b>古い手順のファイル更新日を過去に変更する</button><button data-answer="2"><b>2</b>廃止状態を明記し、後継文書へのパスを記録する</button><button data-answer="3"><b>3</b>現行の手順を検索結果の上位に固定する</button></div>
+<div class="feedback" role="status"></div><div class="explain" hidden><p>状態と後継パスをファイルに持たせると、検索順位やファイルの時刻に依存せず、別の読み手にも移行先を伝えられます。</p></div>
+<noscript><p>正解は2です。状態と後継パスをファイルに持たせると、検索順位やファイルの時刻に依存せず、別の読み手にも移行先を伝えられます。</p></noscript></section>
+<div class="pager"><a class="button" href="index.html#course"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> コース一覧</a><a class="button primary" href="lesson-02.html">次の章へ<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+</article></div></main>
+<footer><div class="wrap"><span>OKF 日本語ガイド <small>非公式教材 · v0.3</small></span><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md">公式仕様 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/dev-kossy/open-knowledge-format-ja">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>
+<dialog id="lookup" aria-label="サイト内検索"><div class="look"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type="search" placeholder="キーワードで検索…" aria-label="キーワード"><button aria-label="閉じる"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="results" aria-live="polite"></div></dialog>
+</body></html>

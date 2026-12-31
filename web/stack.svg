@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 410" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>Markdown、YAML、リンクを重ねて表したOKFの構造</title>
+<defs>
+  <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".85" fill="#91aeed"/></pattern>
+  <radialGradient id="fade"><stop offset=".4" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="m"><ellipse fill="url(#fade)" cx="275" cy="207" rx="315" ry="238"/></mask>
+  <linearGradient id="top" x1=".3" y1="0" x2=".73" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eff4ff"/></linearGradient>
+  <linearGradient id="blue" x1=".15" y1=".25" x2=".7" y2=".8"><stop stop-color="#2046e7"/><stop offset="1" stop-color="#527aff"/></linearGradient>
+  <linearGradient id="side"><stop stop-color="#ceddff"/><stop offset=".498" stop-color="#eaf0ff"/><stop offset=".5" stop-color="#bed1ff"/><stop offset="1" stop-color="#8dafef"/></linearGradient>
+  <filter id="blur" x="-40%" y="-60%" width="180%" height="230%"><feGaussianBlur stdDeviation="12"/></filter>
+  <path id="sheet" d="M111 141Q101 135 111 129L262 44Q272 38 282 44L433 129Q443 135 433 141L282 226Q272 232 262 226Z"/>
+  <path id="rim" d="M106 135v12q0 3 5 6l151 85q10 6 20 0l151-85q5-3 5-6v-12z"/>
+  <g id="cube" stroke="#2b5bdd" stroke-width="1.5"><path fill="#dee9ff" d="m0 0 19-11L38 0 19 11z"/><path fill="#fbfcff" d="m0 0 19 11v22L0 22z"/><path fill="#789eff" d="m38 0-19 11v22l19-11z"/></g>
+  <g id="dot"><circle r="4" fill="#345ff2"/><circle r="7.5" stroke="#789bfc" stroke-width="1"/></g>
+</defs>
+<rect width="560" height="410" fill="url(#grid)" mask="url(#m)" opacity=".8"/>
+<g stroke="#93b0eb" stroke-dasharray="4 5" stroke-width="1.2">
+  <path d="m21 253 97-55M65 93l90 52m312 56 62 36M72 340l116-66m214-166 70-39M286 353l66 37m73-111 75 44M226 59l-67-38"/>
+  <path d="m53 111 221-101 223 129v139L267 405 53 282Z" opacity=".45"/>
+</g>
+<use href="#cube" x="56" y="82"/>
+<use href="#cube" transform="translate(454 292) scale(.83)"/>
+<g stroke="#4172ee" stroke-width="1.7"><path d="M144 62h10m-5-5v10M427 350h10m-5-5v10M501 161h10m-5-5v10M42 281h10m-5-5v10"/></g>
+<use href="#sheet" y="151" fill="#648fff" filter="url(#blur)" opacity=".28"/>
+<g stroke="#234bd3" stroke-width="1.6" transform="translate(0 135)">
+  <use href="#rim" fill="url(#side)"/><use href="#sheet" fill="url(#top)"/>
+  <g transform="matrix(.91 .51 -.91 .51 272 51)" stroke="#3862ee" stroke-width="2.5">
+    <path d="M18 134h31v-28h57v-34h45m-78 34v44h60v-27h20m-20 27h15M25 79h24v27" />
+    <g fill="#3762ef"><circle cx="18" cy="134" r="6"/><circle cx="73" cy="150" r="6"/><circle cx="150" cy="150" r="7"/><circle cx="153" cy="123" r="5"/><circle cx="151" cy="72" r="5"/></g>
+  </g>
+</g>
+<g transform="translate(0 68)">
+  <use href="#rim" fill="#193dbe" stroke="#153ab5" stroke-width="1.6"/>
+  <use href="#sheet" fill="url(#blue)" stroke="#234bd3" stroke-width="1.6"/>
+  <g transform="matrix(.91 .51 -.91 .51 272 51)" stroke="#fff" stroke-width="4.5">
+    <path d="M19 119h21m10 0h40M19 134h31m10 0h29M19 149h10m8 0h10m8 0h10" opacity=".9"/>
+    <path stroke="#a2e8ff" d="M133 38h15m-27 16h27m-34 16h34m-19 16h19m-38 16h38m-25 16h25m-7 16h7"/>
+  </g>
+</g>
+<g stroke="#4777e3" stroke-dasharray="3 4"><path d="M106 144v126m332-126v126m-166-28v138"/></g>
+<use href="#rim" fill="url(#side)" stroke="#234bcd" stroke-width="1.6"/>
+<use href="#sheet" fill="url(#top)" stroke="#234bcd" stroke-width="1.6"/>
+<g transform="matrix(.92 .518 -.92 .518 272 48)">
+  <rect x="31" y="20" rx="7" width="106" height="66" fill="#2e59eb"/>
+  <path fill="#fff" d="M43 73V33h11l12 16 12-16h11v40H77V52L66 66 55 52v21zm52-18h9V33h12v22h10l-16 19z"/>
+  <g stroke="#89a9ff" stroke-width="5"><path d="M32 104h55m10 0h38M32 119h22m11 0h67M32 134h74"/></g>
+</g>
+<g fill="#2348b1" font-family="ui-monospace,monospace" font-size="13" font-weight="600" letter-spacing=".15">
+  <text x="417" y="54">Markdown</text><text x="27" y="210">YAML</text><text x="465" y="268">Links</text>
+</g>
+<g stroke="#416ce4" stroke-width="1.2"><path d="M345 94l45-45h17M75 205h38l34 16m235 76 49-34h24"/></g>
+<use href="#dot" x="345" y="94"/><use href="#dot" x="147" y="221"/><use href="#dot" x="382" y="297"/>
+</svg>

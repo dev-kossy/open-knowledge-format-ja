@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仕様への適合と警告を区別する | OKF 日本語ガイド</title>
+<meta name="description" content="コードレビューで検証ツールの警告が出ました。読み込みを拒否するのか、警告を出しつつ利用するのか。作り手と読み手で守るルールが違います。 どのファイルを読むか ルート配下を走査し、名前がドットで始まるファイルとディレクトリを除きます。ルート外へ出るシン">
+<link rel="icon" href="web/mark.svg"><link rel="stylesheet" href="web/site.css">
+<script defer src="web/search-data.js"></script><script defer src="web/site.js"></script>
+</head><body>
+<a href="#main" class="skip">本文へ移動</a>
+<header><div class="wrap head"><a href="index.html" class="brand"><img alt="" width="34" height="34" src="web/mark.svg"><b>OKF</b><span>日本語ガイド</span></a>
+<nav id="nav" aria-label="メイン"><a href="index.html#course" class="active">学習コース</a><a href="lab.html" class="">実習ラボ</a><a href="reference.html" class="">リファレンス</a></nav>
+<div class="actions"><button class="search" aria-label="サイト内検索"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><span>検索する</span><kbd>/</kbd></button><a class="github" href="https://github.com/dev-kossy/open-knowledge-format-ja" aria-label="GitHub リポジトリ"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.7 1.26 3.36.96.11-.75.41-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.71 0-1.26.45-2.3 1.19-3.1-.12-.29-.51-1.47.11-3.06 0 0 .98-.31 3.18 1.18a11.13 11.13 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.77.12 3.06.74.8 1.19 1.84 1.19 3.1 0 4.44-2.71 5.41-5.29 5.7.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.79.56A11.55 11.55 0 0 0 12 .7Z"/></svg></a><button class="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div>
+</div></header>
+<main id="main">
+<div class="wrap layout"><aside><a href="index.html#course"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> コース一覧</a><div><b>01　OKFを知る</b><a class="lesson " href="lesson-01.html" data-id="1"><span>01</span>なぜ知識に共通の形式が必要か<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-02.html" data-id="2"><span>02</span>RAG・MCP・Skillsとの関係<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>02　まず試す</b><a class="lesson " href="lesson-03.html" data-id="3"><span>03</span>1枚のコンセプトを書く<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-04.html" data-id="4"><span>04</span>バンドルをAIと一緒に読む<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>03　基本仕様を理解する</b><a class="lesson " href="lesson-05.html" data-id="5"><span>05</span>目次とリンクでつなぐ<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson now" href="lesson-06.html" data-id="6"><span>06</span>仕様への適合と警告を区別する<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>04　知識の信頼性を管理する</b><a class="lesson " href="lesson-07.html" data-id="7"><span>07</span>一文ごとに出典を示す<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-08.html" data-id="8"><span>08</span>確認履歴と鮮度を読む<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-09.html" data-id="9"><span>09</span>数字がどう計算されたか確かめる<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>05　Pythonで実装する</b><a class="lesson " href="lesson-10.html" data-id="10"><span>10</span>Pythonで知識を読み、グラフを作る<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-11.html" data-id="11"><span>11</span>Producerを実装し、出力を検査する<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>06　AIと連携する</b><a class="lesson " href="lesson-12.html" data-id="12"><span>12</span>公式スキルで生成と回答を分ける<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-13.html" data-id="13"><span>13</span>RAGとMCPで根拠を引き渡す<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>07　実務に応用する</b><a class="lesson " href="lesson-14.html" data-id="14"><span>14</span>プロジェクトに合う分け方を選ぶ<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-15.html" data-id="15"><span>15</span>総合演習　障害対応の知識を配る<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></aside><article class="prose">
+<a class="crumb" href="index.html#course">学習コース</a>　/　基本仕様を理解する
+<div class="mono eyebrow">PART 03　/　LESSON 06</div><h1>仕様への適合と警告を区別する</h1>
+<p>コードレビューで検証ツールの警告が出ました。読み込みを拒否するのか、警告を出しつつ利用するのか。作り手と読み手で守るルールが違います。</p>
+<h2>どのファイルを読むか</h2>
+<p>ルート配下を走査し、名前がドットで始まるファイルとディレクトリを除きます。ルート外へ出るシンボリックリンクはたどりません。次に、ファイルを分類します。</p>
+<div class="tabwrap"><table>
+<thead>
+<tr>
+<th>例</th>
+<th>扱い</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.md</code> と <code>log.md</code></td>
+<td>予約ファイル。どの階層でもコンセプトとして扱わない</td>
+</tr>
+<tr>
+<td><code>README.md</code> に本文だけ</td>
+<td>読み飛ばす。バンドル全体の不適合にはならない</td>
+</tr>
+<tr>
+<td><code>README.md</code> に有効な <code>type</code></td>
+<td>コンセプト。READMEという名前は予約されていない</td>
+</tr>
+<tr>
+<td>未知の <code>type: Runbook</code></td>
+<td>コンセプト。未知の種類も受け入れる</td>
+</tr>
+<tr>
+<td><code>spec.yaml</code></td>
+<td>アセット</td>
+</tr>
+</tbody>
+</table></div>
+<p>v0.3の適合条件は、対象の各フロントマターがYAMLのマッピングとして読めることと、存在する予約ファイルが規定に従うことです。仕様はYAML 1.2のコアスキーマを定め、作り手の重複キーを禁止します。個別の項目の欠落や壊れたリンクを見つけても、読み手はそれだけでバンドルを拒否しません。</p>
+<h2>公式ツールで検査する</h2>
+<p>第4章の環境で、公式リポジトリから収録した <code>validate.py</code> を実行します。データの演習日時を固定します。</p>
+<pre><code class="language-bash">.venv/bin/python third_party/okf/validate.py examples/aoba --strict --now 2026-04-10T15:00:00Z
+</code></pre>
+<p>期待値は <code>11 files checked: 0 errors, 0 warnings, 0 info. The bundle is conformant.</code> です。11は目次や履歴を含む検査対象のMarkdown数です。コンセプトは5件です。</p>
+<h2>壊して挙動を比べる</h2>
+<p>次のコマンドは未使用の <code>work/check</code> にコピーを作ります。元の例には触れません。再実行する際は未使用のコピー先を選んでください。</p>
+<pre><code class="language-bash">.venv/bin/python -c &quot;from shutil import copytree; copytree('examples/aoba','work/check')&quot;
+.venv/bin/python -c &quot;from pathlib import Path; Path('work/check/note.md').write_text('memo',encoding='utf-8')&quot;
+.venv/bin/python third_party/okf/validate.py work/check --now 2026-04-10
+.venv/bin/python third_party/okf/validate.py work/check --strict --now 2026-04-10
+</code></pre>
+<p>両方で <code>W120</code> が出ます。形式上は適合しており、通常の終了コードは0、警告にも反応する <code>--strict</code> では1です。今度は <code>work/check/metrics/index.md</code> の先頭に以下の3行を足し、同じ検査を実行してください。</p>
+<pre><code class="language-yaml">---
+title: 指標
+---
+</code></pre>
+<p>サブディレクトリの目次にフロントマターがあるので <code>E004</code> になります。通常モードでも終了コード1です。CIで警告を失敗にするのはチームが決める運用方針です。</p>
+<h2>読み手の互換性</h2>
+<p>空文字列、空リスト、nullは未設定として扱います。タグが文字列1つなら1件です。<code>tags: "api, retry"</code> は1つのタグで、カンマで分割しません。将来の拡張キーも受け入れ、更新時には未知のキーと既存の値を保持します。</p>
+<p><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md#L650-L693">公式仕様 §11　適合条件</a>　／　<a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/skills/okf-generate/scripts/validate.py">公式検証ツール</a></p><section class="quiz" data-number="6" data-correct="3">
+<h2>確認問題</h2><p>適合性のエラーとして修正すべきものはどれでしょう。</p><div class="options"><button data-answer="1"><b>1</b>まだ存在しないファイルへのリンク</button><button data-answer="2"><b>2</b>ルートの目次がないこと</button><button data-answer="3"><b>3</b>log.md にフロントマターを付けたこと</button></div>
+<div class="feedback" role="status"></div><div class="explain" hidden><p>履歴にフロントマターは付けられません。リンク切れと目次の欠落は改善の余地がありますが、読み手はそれだけで拒否できません。</p></div>
+<noscript><p>正解は3です。履歴にフロントマターは付けられません。リンク切れと目次の欠落は改善の余地がありますが、読み手はそれだけで拒否できません。</p></noscript></section>
+<div class="pager"><a class="button" href="lesson-05.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> 前の章</a><a class="button primary" href="lesson-07.html">次の章へ<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+</article></div></main>
+<footer><div class="wrap"><span>OKF 日本語ガイド <small>非公式教材 · v0.3</small></span><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md">公式仕様 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/dev-kossy/open-knowledge-format-ja">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>
+<dialog id="lookup" aria-label="サイト内検索"><div class="look"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type="search" placeholder="キーワードで検索…" aria-label="キーワード"><button aria-label="閉じる"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="results" aria-live="polite"></div></dialog>
+</body></html>

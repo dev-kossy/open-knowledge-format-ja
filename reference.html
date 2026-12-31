@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>リファレンス | OKF 日本語ガイド</title>
+<meta name="description" content="OKFのフィールド一覧、用語、仕様の解説、バージョンの違いとFAQ。">
+<link rel="icon" href="web/mark.svg"><link rel="stylesheet" href="web/site.css">
+<script defer src="web/search-data.js"></script><script defer src="web/site.js"></script>
+</head><body>
+<a href="#main" class="skip">本文へ移動</a>
+<header><div class="wrap head"><a href="index.html" class="brand"><img alt="" width="34" height="34" src="web/mark.svg"><b>OKF</b><span>日本語ガイド</span></a>
+<nav id="nav" aria-label="メイン"><a href="index.html#course" class="">学習コース</a><a href="lab.html" class="">実習ラボ</a><a href="reference.html" class="active">リファレンス</a></nav>
+<div class="actions"><button class="search" aria-label="サイト内検索"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><span>検索する</span><kbd>/</kbd></button><a class="github" href="https://github.com/dev-kossy/open-knowledge-format-ja" aria-label="GitHub リポジトリ"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.7 1.26 3.36.96.11-.75.41-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.71 0-1.26.45-2.3 1.19-3.1-.12-.29-.51-1.47.11-3.06 0 0 .98-.31 3.18 1.18a11.13 11.13 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.77.12 3.06.74.8 1.19 1.84 1.19 3.1 0 4.44-2.71 5.41-5.29 5.7.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.79.56A11.55 11.55 0 0 0 12 .7Z"/></svg></a><button class="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div>
+</div></header>
+<main id="main">
+<div class="wrap layout"><aside class="refnav"><b>このページの内容</b><a href="#fields">フィールド早見表</a><a href="#glossary">用語集</a><a href="#spec">仕様を原文で確かめる</a><a href="#version">バージョンと移行</a><a href="#faq">よくある質問</a><a href="#samples">サンプルコードと公式資料</a></aside><article class="prose ref">
+<div class="mono eyebrow">OKF v0.3　/　REFERENCE</div><h1>リファレンス</h1><div class="mobilelinks"><a href="#fields">フィールド早見表</a><a href="#glossary">用語集</a><a href="#spec">仕様を原文で確かめる</a><a href="#version">バージョンと移行</a><a href="#faq">よくある質問</a><a href="#samples">サンプルコードと公式資料</a></div><section id="fields"><h2>フィールド早見表</h2><input id="filter" type="search" placeholder="フィールド名や意味で絞り込む" aria-label="フィールドを絞り込む"><p id="noFields" hidden>該当するフィールドがありません。</p><p>コンセプトの共通必須キーは <code>type</code> です。「条件付き」は、該当する種類や項目を使った場合に必要になるものです。ドットはYAMLの入れ子、<code>[]</code> はリスト内の1項目を表します。</p>
+<div class="tabwrap"><table>
+<thead>
+<tr>
+<th>キー</th>
+<th>条件</th>
+<th>意味と書き方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>必須</td>
+<td>種類を示す短い文字列。未知の種類も受理する</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>任意</td>
+<td>表示名。省略時はファイル名から補える</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>任意</td>
+<td>目次や検索結果に使う短い説明</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>任意</td>
+<td>文字列のリスト。文字列1つをカンマで分割しない</td>
+</tr>
+<tr>
+<td><code>resource</code></td>
+<td>任意</td>
+<td>文書が説明する対象そのもののURIや内部パス</td>
+</tr>
+<tr>
+<td><code>x-&lt;producer&gt;-&lt;name&gt;</code></td>
+<td>推奨形</td>
+<td>独自キー。未知のキーは入れ子の中でも保持する</td>
+</tr>
+<tr>
+<td><code>sources[].resource</code></td>
+<td>条件付き</td>
+<td>出典ごとに必要。URL、パス、または調査範囲の記述</td>
+</tr>
+<tr>
+<td><code>sources[].id</code></td>
+<td>任意</td>
+<td>脚注と結ぶ安定した識別子。本文から引用する場合に推奨</td>
+</tr>
+<tr>
+<td><code>sources[].title</code></td>
+<td>任意</td>
+<td>人が読む出典の名前</td>
+</tr>
+<tr>
+<td><code>sources[].author</code></td>
+<td>任意</td>
+<td>出典を作成した個人、組織、ツール等</td>
+</tr>
+<tr>
+<td><code>sources[].last_modified</code></td>
+<td>任意</td>
+<td>出典自体の最終変更日時</td>
+</tr>
+<tr>
+<td><code>sources[].usage_count</code></td>
+<td>任意</td>
+<td>期間内の利用回数。異種の指標を単純に順位付けしない</td>
+</tr>
+<tr>
+<td><code>usage_window</code></td>
+<td>任意</td>
+<td>利用期間を <code>from</code> と <code>to</code> で記録。各出典で上書き可</td>
+</tr>
+<tr>
+<td><code>generated.by</code></td>
+<td>条件付き</td>
+<td>生成情報を記録する場合に必要な作成者</td>
+</tr>
+<tr>
+<td><code>generated.at</code></td>
+<td>任意</td>
+<td>内容の意味が最後に変わった日時</td>
+</tr>
+<tr>
+<td><code>verified[].by</code></td>
+<td>条件付き</td>
+<td>各確認記録の確認者。個人による確認は <code>human:識別子</code></td>
+</tr>
+<tr>
+<td><code>verified[].at</code></td>
+<td>条件付き</td>
+<td>各確認記録の日時。作成・確認ともに時刻まで書くことを推奨</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>任意</td>
+<td><code>draft</code>、<code>stable</code>（既定）、<code>deprecated</code>。未知の状態は現行扱いしない</td>
+</tr>
+<tr>
+<td><code>superseded_by</code></td>
+<td>任意</td>
+<td>廃止したときの後継コンセプトのパス1件</td>
+</tr>
+<tr>
+<td><code>stale_after</code></td>
+<td>任意</td>
+<td>この時刻以上で再確認が必要。日付だけならその日のUTC午前0時</td>
+</tr>
+<tr>
+<td><code>runtime</code></td>
+<td>条件付き</td>
+<td>Attested Computation に必須。実行環境と引数の意味を定める</td>
+</tr>
+<tr>
+<td><code>parameters[].name</code></td>
+<td>条件付き</td>
+<td>宣言した引数ごとに名前が必要</td>
+</tr>
+<tr>
+<td><code>parameters[].type</code></td>
+<td>条件付き</td>
+<td>宣言した引数ごとに型が必要</td>
+</tr>
+<tr>
+<td><code>parameters[].required</code></td>
+<td>任意</td>
+<td>その引数の指定を必須にするか。既定は <code>false</code></td>
+</tr>
+<tr>
+<td><code>computation</code></td>
+<td>任意</td>
+<td>計算本体のパス。未指定なら本文の Computation 節の先頭のフェンス付きコード</td>
+</tr>
+<tr>
+<td><code>executor.resource</code></td>
+<td>任意</td>
+<td>実行手順またはコードへの参照</td>
+</tr>
+<tr>
+<td><code>executor.receipt</code></td>
+<td>任意</td>
+<td>実行ごとに返す証跡のフィールド名一覧</td>
+</tr>
+<tr>
+<td><code>attester.resource</code></td>
+<td>任意</td>
+<td>証跡を判定する決定的なコードへの参照</td>
+</tr>
+<tr>
+<td><code>okf_version</code></td>
+<td>ルート目次</td>
+<td>例は <code>"0.3"</code>。引用符で囲った文字列。宣言を推奨</td>
+</tr>
+<tr>
+<td><code>license</code></td>
+<td>ルート目次</td>
+<td>バンドルのライセンスを示すSPDX式またはファイルへのパス</td>
+</tr>
+</tbody>
+</table></div>
+<p>ルートの <code>index.md</code> には <code>title</code>、<code>description</code>、拡張キーも書けます。これらは個別のコンセプトに継承されません。下位の目次とすべての <code>log.md</code> にフロントマターは付けません。</p></section><section id="glossary"><h2>用語集</h2><div class="tabwrap"><table>
+<thead>
+<tr>
+<th>用語</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knowledge Bundle</td>
+<td>独立して配布できるディレクトリ一式</td>
+</tr>
+<tr>
+<td>Bundle root</td>
+<td>バンドルの最上位。先頭が <code>/</code> の内部参照の起点</td>
+</tr>
+<tr>
+<td>Concept / Concept ID</td>
+<td>知識の単位と、相対パスから末尾の <code>.md</code> を除いたID</td>
+</tr>
+<tr>
+<td>Frontmatter / Body</td>
+<td>ファイル冒頭のYAMLメタデータと、その後のMarkdown本文</td>
+</tr>
+<tr>
+<td>Asset</td>
+<td>画像、CSV、コードなどバンドル内のMarkdown以外のファイル</td>
+</tr>
+<tr>
+<td>Producer / Consumer</td>
+<td>知識を書き出す側と、読み取って利用する側</td>
+</tr>
+<tr>
+<td>Provenance</td>
+<td>コンセプトの元になった資料や調査範囲</td>
+</tr>
+<tr>
+<td>Credibility signal</td>
+<td>出典の利用状況や更新日など、信頼性を判断する材料</td>
+</tr>
+<tr>
+<td>Actor</td>
+<td>作成者や確認者。例は <code>human:aoi</code>、<code>team:qa</code>、<code>process:ci</code>、<code>tool/1.0</code></td>
+</tr>
+<tr>
+<td>Trust tier</td>
+<td>最終変更と同時刻以降の有効な確認記録から導く信頼段階</td>
+</tr>
+<tr>
+<td>Freshness</td>
+<td>見直し期限に達しているかどうか</td>
+</tr>
+<tr>
+<td>Attested Computation</td>
+<td>ある値の承認済み計算方法を独立して記述する種類</td>
+</tr>
+<tr>
+<td>Executor / Receipt / Attester</td>
+<td>計算の実行手段、その証跡、証跡を検査するコード</td>
+</tr>
+</tbody>
+</table></div></section><section id="spec"><h2>仕様を原文で確かめる</h2><div class="tabwrap"><table>
+<thead>
+<tr>
+<th>公式仕様</th>
+<th>読むとわかること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md#L13-L119">§1–3</a></td>
+<td>目的、用語、対象ファイルの判定</td>
+</tr>
+<tr>
+<td><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md#L120-L237">§4</a></td>
+<td>YAML 1.2、Markdown、共通キー、拡張</td>
+</tr>
+<tr>
+<td><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md#L238-L371">§5</a></td>
+<td>出典、日時、確認履歴、信頼、状態、鮮度</td>
+</tr>
+<tr>
+<td><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md#L373-L502">§6–9</a></td>
+<td>パス、グラフ、作成者の表記、目次と履歴</td>
+</tr>
+<tr>
+<td><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md#L504-L648">§10</a></td>
+<td>計算方法、引数、実行と照合</td>
+</tr>
+<tr>
+<td><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md#L650-L765">§11–13</a></td>
+<td>適合条件、バージョン、互換性</td>
+</tr>
+<tr>
+<td><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md#L767">付録A・B</a></td>
+<td>損益計算書の例と過去の変更点</td>
+</tr>
+</tbody>
+</table></div></section><section id="version"><h2>バージョンと移行</h2><ul>
+<li><strong>v0.1 → v0.2</strong>　古い <code>timestamp</code> や <code># Citations</code> を見つけたら、<a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md#L929">付録B</a>と照らして日時の意味と出典を確認します。</li>
+<li><strong>v0.2 → v0.3</strong>　先頭が <code>/</code> でないパス項目は記述元のディレクトリから解決します。0.2以前または版宣言なしで解決できなかった場合はルートからの再試行が許されます。信頼段階には最後の意味変更より前の確認を含めません。</li>
+<li><strong>1.0未満の更新</strong>　マイナー版にも破壊的変更があり得ます。採用版と差分を確認し、リンク先と信頼段階を再テストしましょう。</li>
+</ul></section><section id="faq"><h2>よくある質問</h2><h3>すべてのMarkdownにフロントマターが必要ですか？</h3>
+<p>いいえ。種類を持たないMarkdownはコンセプトの対象外です。検査時に警告が出る場合があります。<a href="lesson-06.html">適合条件の実習</a>で確認できます。</p>
+<h3>最新の確認が自動処理なら、人の確認は無効ですか？</h3>
+<p>意味の変更以降に個人の確認が1件でもあれば <code>human-reviewed</code> です。直近の1件だけで判断しません。<a href="lesson-08.html">確認履歴の演習</a>を参照してください。</p>
+<h3>公式のエージェントやBigQueryの契約が必要ですか？</h3>
+<p>基本の読み書きと本教材のPython実習には不要です。上流のBigQueryから自動生成する例には別途設定と費用の確認が必要です。</p>
+<h3>計算の実行検証に成功すれば、定義は最新ですか？</h3>
+<p>別々に判断します。<a href="lesson-09.html">第9章の実習</a>では指定の計算と表示値の一致を確認します。定義の見直し期限や、元データの妥当性も個別に調べます。</p></section><section id="samples"><h2>サンプルコードと公式資料</h2><ul>
+<li><a href="https://github.com/dev-kossy/open-knowledge-format-ja/blob/main/scripts/demo.py">コンセプトの走査と生成</a> · <a href="lab.html#file-aoba/tools/run.py">SQLiteでの実行</a> · <a href="lab.html#file-aoba/tools/attest.py">照合処理</a></li>
+<li><a href="lab.html#file-retry/index.md">総合演習の解答</a> · <a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/skills/okf-generate/scripts/validate.py">公式の検証ツール</a></li>
+<li><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md">参照版の公式仕様</a> · <a href="https://github.com/open-knowledge-format/open-knowledge-format">公式リポジトリの最新版</a></li>
+</ul>
+<p>このガイドは参照コミット <code>dfef2d1</code> の仕様に基づく非公式の日本語解説です。例題、設計例、確認問題は教材独自の内容です。</p></section></article></div></main>
+<footer><div class="wrap"><span>OKF 日本語ガイド <small>非公式教材 · v0.3</small></span><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md">公式仕様 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/dev-kossy/open-knowledge-format-ja">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>
+<dialog id="lookup" aria-label="サイト内検索"><div class="look"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type="search" placeholder="キーワードで検索…" aria-label="キーワード"><button aria-label="閉じる"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="results" aria-live="polite"></div></dialog>
+</body></html>
