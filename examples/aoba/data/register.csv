@@ -1,0 +1,6 @@
+event_id,day,kind,amount_yen
+R01,2026-04-09,sale,300
+R02,2026-04-10,sale,1200
+R03,2026-04-10,sale,800
+R04,2026-04-10,void,500
+R05,2026-04-10,refund,300
