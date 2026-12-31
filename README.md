@@ -1,46 +1,52 @@
-# OKF ガイド 日本語版
+# Open Knowledge Format 日本語ガイド
 
-Open Knowledge Format（OKF）v0.3 をエンジニア・AI開発者向けに解説する非公式の学習教材です。[公式仕様](https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md)をもとに、架空の青葉書店のレジを例に知識の記述と検証を学びます。
+**エンジニア・AI開発者向けの、OKF v0.3 非公式学習教材です。**
 
-## 同じ日の売上が2,000円と1,700円になる理由
+AIエージェントに社内の資料を読ませたとき、古い仕様書と現行の仕様書をどう見分けるでしょうか。集計結果を返したとき、どの定義に基づき、誰がそれを確認し、どの計算を実行したのかをどうたどれるでしょうか。
 
-販売が1,200円と800円、決済前の取消が500円、前日に売れた本の返金が300円。売上を尋ねられたとき、販売の合計と返金後の純売上のどちらを答えるべきでしょうか。
+Open Knowledge Format（OKF）は、データやシステムについての知識を、YAMLフロントマター付きのMarkdownファイルとディレクトリで共有する公開仕様です。人が読む説明と、プログラムが処理できる種類・出典・確認履歴などを一緒に管理できます。
 
-OKFでは、こうした数字の意味や計算の根拠をMarkdownとYAMLで共有できます。次の例を順番に開いてみてください。
+[学習サイトを開く](https://dev-kossy.github.io/open-knowledge-format-ja/) · [公式仕様 v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md)
 
-1. [目次](examples/aoba/index.md)から、知りたい指標を探す。
-2. [日別純売上](examples/aoba/metrics/net-sales.md)から、[業務規則](examples/aoba/policies/sales.md)と[レジ記録の列](examples/aoba/tables/register.md)を確かめる。
-3. [計算の定義](examples/aoba/computations/net-sales.md)から[実行するSQL](examples/aoba/tools/net-sales.sql)へ進み、返金額を引いているか確認する。
+## この教材でできるようになること
 
-## 5分で試す
+- どんな課題にOKFが役立つかを説明し、自分のプロジェクトに必要か判断する。
+- 知識をファイルに分割し、根拠と確認履歴をたどれるバンドルを作る。
+- Pythonで知識を読み書きし、検証とAIエージェントによる利用を設計する。
 
-Python 3.10以上とGitを用意します。最初の計算は標準ライブラリだけで動きます。
+Markdown、YAML、Git、プログラミングの基礎を前提とします。OKFの予備知識は不要です。
+
+## カリキュラム
+
+| 部 | テーマ | 学ぶこと |
+| --- | --- | --- |
+| 1 | Introduction · OKFを知る | 設計思想、適用範囲、RAG・MCP・Agent Skillsとの関係 |
+| 2 | Quick Start · まず試す | 最小の文書、バンドル、リンク、AIでの読み取りと可視化 |
+| 3 | Core Concepts · 基本仕様 | コンセプトID、パス解決、拡張、目次、更新履歴、適合性 |
+| 4 | Trust & Lifecycle · 知識の信頼性 | 出典、信頼段階、鮮度、廃止と置換、計算の実行検証 |
+| 5 | Implementation · Pythonで実装する | Consumer、Producer、グラフ、検査、公式実装の読み方 |
+| 6 | AI Integration · AIと連携する | 公式スキル、検索とツール連携、回答の評価、更新の運用 |
+| 7 | Practical Examples · 実務に応用する | 開発、API、データ、業務、複数エージェントへの応用と総合演習 |
+
+初めての方は第1部から、動く例を見たい方は第2部から進めてください。教材中の例と運用上の提案は、公式仕様で定められた要件と区別して説明します。
+
+## 第2部以降で使う演習データ
+
+「同じ売上という言葉でも、返金を差し引くかによって答えが変わる」という問題を題材に、指標の意味、根拠、実行するSQLを別々に記述してリンクします。[青葉書店のサンプル](examples/aoba/index.md)はその完成例です。データ、人物、確認履歴はすべて架空です。
+
+Python 3.10以上で試せます。計算の実習には外部APIや課金設定は不要です。
 
 ```bash
 git clone https://github.com/dev-kossy/open-knowledge-format-ja.git
 cd open-knowledge-format-ja
-python3 examples/aoba/tools/run.py 2026-04-10
-```
-
-1,700円と表示されます。続いて、集計方法と表示額をそれぞれ変えた場合に照合が失敗することを確認します。次の2つは意図的に終了コード1を返します。
-
-```bash
-python3 examples/aoba/tools/run.py 2026-04-10 --demo sql
-python3 examples/aoba/tools/run.py 2026-04-10 --demo result
-```
-
-実習は承認済みSQLとプロセス内の記録を信頼する簡略版です。実在の店舗や人、実際の確認履歴を表すデータは含みません。
-
-## 公式ツールでバンドルを検査する
-
-```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python third_party/okf/validate.py examples/aoba --strict --now 2026-04-10T15:00:00Z
+.venv/bin/python examples/aoba/tools/run.py 2026-04-10
 ```
 
-演習日を固定すると11ファイル、エラー・警告ともに0件です。2026年7月1日以降の日付を使うと見直し時期を示す情報が1件出ます。
+演習日時を固定すると11ファイル、エラー・警告ともに0件です。計算結果は1,700円です。Windowsでは `.venv/bin/python` を `.venv\Scripts\python.exe` に置き換えます。
 
-## 出典
+## 参照元とライセンス
 
-[公式リポジトリ](https://github.com/open-knowledge-format/open-knowledge-format)の [dfef2d1](https://github.com/open-knowledge-format/open-knowledge-format/tree/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1) を参照しました。[検証ツール](third_party/okf/validate.py)は同版の `skills/okf-generate/scripts/validate.py` を変更せず収録しています。Copyright 2026 Google LLC. [Apache License 2.0](third_party/okf/LICENSE.md) が適用されます。
+[公式リポジトリ](https://github.com/open-knowledge-format/open-knowledge-format)の [dfef2d1](https://github.com/open-knowledge-format/open-knowledge-format/tree/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1) を参照しています。[検証ツール](third_party/okf/validate.py)は同版の `skills/okf-generate/scripts/validate.py` を変更せず収録しています。Copyright 2026 Google LLC. [Apache License 2.0](third_party/okf/LICENSE.md) が適用されます。
