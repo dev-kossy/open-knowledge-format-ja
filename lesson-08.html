@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>確認履歴と鮮度を読む | OKF 日本語ガイド</title>
-<meta name="description" content="「先月、人が確認済み」と書かれた文書が、今朝書き換わりました。今の文章を確認済みと言えるでしょうか。更新と確認を時系列に並べて判断しましょう。 今の内容を誰が確かめたか 日別純売上 から履歴を抜き出しました。以下はすべて架空の記録です。4月10日の時">
+<title>確認履歴と見直し期限を読み解く | OKF 日本語ガイド</title>
+<meta name="description" content="4月1日に経理担当者が「日別純売上」の定義を確認しました。ところが、4月3日に返金の扱いが変わり、文書も改訂されました。4月1日の記録だけでは、担当者が新しい定義を確認したかどうかはわかりません。 改訂後の確認記録を見分ける 日別純売上 のフロントマ">
 <link rel="icon" href="web/mark.svg"><link rel="stylesheet" href="web/site.css">
 <script defer src="web/search-data.js"></script><script defer src="web/site.js"></script>
 </head><body>
@@ -12,12 +12,12 @@
 <div class="actions"><button class="search" aria-label="サイト内検索"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><span>検索する</span><kbd>/</kbd></button><a class="github" href="https://github.com/dev-kossy/open-knowledge-format-ja" aria-label="GitHub リポジトリ"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.7 1.26 3.36.96.11-.75.41-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.71 0-1.26.45-2.3 1.19-3.1-.12-.29-.51-1.47.11-3.06 0 0 .98-.31 3.18 1.18a11.13 11.13 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.77.12 3.06.74.8 1.19 1.84 1.19 3.1 0 4.44-2.71 5.41-5.29 5.7.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.79.56A11.55 11.55 0 0 0 12 .7Z"/></svg></a><button class="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div>
 </div></header>
 <main id="main">
-<div class="wrap layout"><aside><a href="index.html#course"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> コース一覧</a><div><b>01　OKFを知る</b><a class="lesson " href="lesson-01.html" data-id="1"><span>01</span>なぜ知識に共通の形式が必要か<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-02.html" data-id="2"><span>02</span>RAG・MCP・Skillsとの関係<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>02　まず試す</b><a class="lesson " href="lesson-03.html" data-id="3"><span>03</span>1枚のコンセプトを書く<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-04.html" data-id="4"><span>04</span>バンドルをAIと一緒に読む<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>03　基本仕様を理解する</b><a class="lesson " href="lesson-05.html" data-id="5"><span>05</span>目次とリンクでつなぐ<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-06.html" data-id="6"><span>06</span>仕様への適合と警告を区別する<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>04　知識の信頼性を管理する</b><a class="lesson " href="lesson-07.html" data-id="7"><span>07</span>一文ごとに出典を示す<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson now" href="lesson-08.html" data-id="8"><span>08</span>確認履歴と鮮度を読む<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-09.html" data-id="9"><span>09</span>数字がどう計算されたか確かめる<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>05　Pythonで実装する</b><a class="lesson " href="lesson-10.html" data-id="10"><span>10</span>Pythonで知識を読み、グラフを作る<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-11.html" data-id="11"><span>11</span>Producerを実装し、出力を検査する<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>06　AIと連携する</b><a class="lesson " href="lesson-12.html" data-id="12"><span>12</span>公式スキルで生成と回答を分ける<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-13.html" data-id="13"><span>13</span>RAGとMCPで根拠を引き渡す<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>07　実務に応用する</b><a class="lesson " href="lesson-14.html" data-id="14"><span>14</span>プロジェクトに合う分け方を選ぶ<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-15.html" data-id="15"><span>15</span>総合演習　障害対応の知識を配る<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></aside><article class="prose">
+<div class="wrap layout"><aside><a href="index.html#course"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> コース一覧</a><div><b>01　OKFを知る</b><a class="lesson " href="lesson-01.html" data-id="1"><span>01</span>知識の共有にOKFを使う理由<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-02.html" data-id="2"><span>02</span>AIが文書を探して回答するまで<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>02　まず試す</b><a class="lesson " href="lesson-03.html" data-id="3"><span>03</span>初めてのコンセプトを書く<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-04.html" data-id="4"><span>04</span>文書をつなぎ、AIの回答を確かめる<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>03　基本仕様を理解する</b><a class="lesson " href="lesson-05.html" data-id="5"><span>05</span>目次とリンクで文書をつなぐ<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-06.html" data-id="6"><span>06</span>警告とエラーを読み分ける<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>04　知識の信頼性を管理する</b><a class="lesson " href="lesson-07.html" data-id="7"><span>07</span>記述の根拠を脚注で示す<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson now" href="lesson-08.html" data-id="8"><span>08</span>確認履歴と見直し期限を読み解く<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-09.html" data-id="9"><span>09</span>SQLの集計結果と日報を照合する<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>05　Pythonで実装する</b><a class="lesson " href="lesson-10.html" data-id="10"><span>10</span>Pythonでコンセプトの関係をたどる<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-11.html" data-id="11"><span>11</span>Pythonで指標の定義を書き出す<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>06　AIと連携する</b><a class="lesson " href="lesson-12.html" data-id="12"><span>12</span>文書を書くAIと質問に答えるAI<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-13.html" data-id="13"><span>13</span>検索結果から現行の定義をたどる<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>07　実務に応用する</b><a class="lesson " href="lesson-14.html" data-id="14"><span>14</span>どこまでを1つのコンセプトにするか<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-15.html" data-id="15"><span>15</span>総合演習　注文APIの再試行手順<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></aside><article class="prose">
 <a class="crumb" href="index.html#course">学習コース</a>　/　知識の信頼性を管理する
-<div class="mono eyebrow">PART 04　/　LESSON 08</div><h1>確認履歴と鮮度を読む</h1>
-<p>「先月、人が確認済み」と書かれた文書が、今朝書き換わりました。今の文章を確認済みと言えるでしょうか。更新と確認を時系列に並べて判断しましょう。</p>
-<h2>今の内容を誰が確かめたか</h2>
-<p><a href="lab.html#file-aoba/metrics/net-sales.md">日別純売上</a>から履歴を抜き出しました。以下はすべて架空の記録です。4月10日の時点で、どの確認が有効でしょう。</p>
+<div class="mono eyebrow">PART 04　/　LESSON 08</div><h1>確認履歴と見直し期限を読み解く</h1>
+<p>4月1日に経理担当者が「日別純売上」の定義を確認しました。ところが、4月3日に返金の扱いが変わり、文書も改訂されました。4月1日の記録だけでは、担当者が新しい定義を確認したかどうかはわかりません。</p>
+<h2>改訂後の確認記録を見分ける</h2>
+<p><a href="lab.html#file-aoba/metrics/net-sales.md">日別純売上</a>のフロントマターを見てみましょう。注目するのは、内容を変更した日時（<code>generated.at</code>）と、確認した日時（<code>verified</code> の各項目の <code>at</code>）です。</p>
 <pre><code class="language-yaml">generated: { by: &quot;editor/1.0&quot;, at: &quot;2026-04-03T03:00:00Z&quot; }
 verified:
   - { by: &quot;human:aoi&quot;, at: &quot;2026-04-01T02:00:00Z&quot; }
@@ -26,46 +26,82 @@ verified:
 status: stable
 stale_after: &quot;2026-07-01&quot;
 </code></pre>
-<ol>
-<li><code>generated.at</code> は内容の意味が最後に変わった時刻です。空白の修正では動かしません。<code>generated</code> を書く場合は作成者 <code>by</code> が必要です。</li>
-<li><code>verified</code> には確認した人や処理 <code>by</code> と、確認時刻 <code>at</code> を記録します。4月3日の変更と同時刻以降の確認だけを使うので、4月1日の確認は履歴として残ります。<code>generated</code> 自体がなければ確認時刻による足切りはありません。</li>
-<li>4月4日の自動確認も4月5日の人の確認も有効です。適用できる最も高い段階を選びます。</li>
-</ol>
+<p>4月10日までに残された3件の確認記録を、改訂日とあわせて時系列に並べてみましょう。</p>
 <div class="tabwrap"><table>
 <thead>
 <tr>
-<th>有効な確認</th>
-<th>読み手が導く信頼段階</th>
+<th>日付</th>
+<th>何があったか</th>
+<th>今の内容に対する確認か</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>なし</td>
-<td><code>unverified</code>（未確認）</td>
+<td>4月1日</td>
+<td>経理担当者が確認</td>
+<td>改訂前のため対象外</td>
 </tr>
 <tr>
-<td><code>human:</code> 以外だけ</td>
-<td><code>machine-confirmed</code>（機械確認相当）</td>
+<td>4月3日</td>
+<td>定義を改訂</td>
+<td>この変更が判定の基準</td>
 </tr>
 <tr>
-<td><code>human:</code> が1件以上</td>
-<td><code>human-reviewed</code>（個人による確認済み）</td>
+<td>4月4日</td>
+<td>自動処理で確認</td>
+<td>対象</td>
+</tr>
+<tr>
+<td>4月5日</td>
+<td>経理担当者が再確認</td>
+<td>対象</td>
 </tr>
 </tbody>
 </table></div>
-<p>この例は <code>human-reviewed</code> です。確認者が <code>team:accounting</code> のみなら、個人の識別がないため <code>machine-confirmed</code> です。作成者が人でも、確認記録がなければ <code>unverified</code>。この段階は読み手が計算し、文書の採否を考える材料にします。</p>
-<h2>現行か、見直す時期か</h2>
-<p><strong>現行か</strong> は <code>status</code> を読みます。下書きは <code>draft</code>、利用可能なら <code>stable</code>、廃止なら <code>deprecated</code>。省略時は <code>stable</code> です。未知の値を現行扱いしてはいけません。<a href="lab.html#file-aoba/metrics/sales-v1.md">旧指標</a>から現行の指標を探すには、廃止時の後継パス <code>superseded_by</code> をたどります。</p>
-<p><strong>見直し時期か</strong> は <code>stale_after</code> と現在時刻を比べます。ちょうどその瞬間から再確認が必要です。日付だけならUTCの午前0時なので、この例では7月1日の日本時間午前9時に達した時点です。期限を過ぎた内容の真偽は、改めて確かめます。</p>
-<p>期限が未設定なら「期限不明」です。解釈できない値を新鮮と判定してはいけません。時刻まで書くときは <code>Z</code> または <code>+09:00</code> などの時差を付けます。</p>
+<p>判定に使うのは、<strong>最後に内容を変更した時刻以降の確認記録</strong>です。変更と確認が同時刻の場合も含めます。改訂前の記録も履歴として残します。<code>generated</code> がなければ、変更日時による絞り込みは行いません。</p>
+<p>実際に記録するときは、次の2点に注意しましょう。</p>
+<ul>
+<li><code>generated</code> には作成者を表す <code>by</code> が必要です。<code>at</code> は、文書の意味が変わったときに更新します。空白の調整やリンク切れの修正だけなら、日時はそのままにします。</li>
+<li><code>verified</code> には、確認のたびに確認者（<code>by</code>）と確認日時（<code>at</code>）を記録します。</li>
+</ul>
+<h2>有効な確認記録から信頼段階を判定する</h2>
+<p>今の内容を誰が確認したかに応じて、読み手は文書を次の3段階に分類します。これを <strong>信頼段階</strong> と呼びます。</p>
+<div class="tabwrap"><table>
+<thead>
+<tr>
+<th>有効な確認記録</th>
+<th>信頼段階</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1件もない</td>
+<td><code>unverified</code>（未確認）</td>
+</tr>
+<tr>
+<td>記録はあるが、確認者に <code>human:</code> で始まる個人のIDがない</td>
+<td><code>machine-confirmed</code>（機械による確認に相当）</td>
+</tr>
+<tr>
+<td><code>human:</code> で始まる個人のIDが少なくとも1件ある</td>
+<td><code>human-reviewed</code>（担当者が確認済み）</td>
+</tr>
+</tbody>
+</table></div>
+<p>この例では、4月5日に <code>human:aoi</code> が確認しているので <code>human-reviewed</code> です。確認者が <code>team:accounting</code> だけなら、担当者個人を特定できないため <code>machine-confirmed</code> になります。</p>
+<h2>定義の状態と見直し期限を確かめる</h2>
+<p>担当者が確認した定義でも、その後に廃止されたり、見直しの時期を迎えたりすることがあります。</p>
+<p>定義の状態を示すのが <code>status</code> です。<code>draft</code> は下書き、<code>stable</code> は利用可能、<code>deprecated</code> は廃止を表します。<code>status</code> を省略した場合の既定値は <code>stable</code> です。未知の値が書かれている場合は、現行の定義として扱ってはいけません。<a href="lab.html#file-aoba/metrics/sales-v1.md">旧指標</a>では、<code>superseded_by</code> に後継の指標へのパスが書かれています。</p>
+<p>見直し期限は <code>stale_after</code> で示します。期限を迎えたら、内容が今も正しいかを改めて確認します。</p>
+<p>日付だけを指定した <code>"2026-07-01"</code> は、協定世界時（UTC）で7月1日午前0時、日本時間で同日午前9時を指します。時刻まで指定する場合は、UTCを表す <code>Z</code> や、日本時間を表す <code>+09:00</code> を付けます。</p>
+<p>期限が不明なら <code>stale_after</code> は省略します。日時の形式が不正な場合は、「期限内」と判断してはいけません。</p>
 <h2>やってみよう</h2>
-<p><a href="lab.html#trust">実習ラボで日付を変える</a>と、確認の有効性と再確認の要否を別々に試せます。</p>
-<p>4月6日に返金日の定義が変わり、同日 <code>generated.at</code> を更新しました。それ以降の確認はありません。7月1日午前9時（日本時間）の判断を、3つに分けて答えましょう。</p>
-<p><strong>照合の目安</strong>　状態は <code>stable</code> のまま。確認はすべて変更前なので <code>unverified</code>。さらに期限に達しているため再確認が必要です。実際に確認するまでは新たな <code>verified</code> を足しません。</p>
+<p>4月6日に定義がもう一度変わり、それ以降は誰も確認していないとします。<a href="lab.html#trust">実習ラボ</a>で最終変更日を4月6日、判定日を7月1日に設定し、ほかの日付はそのままにしてください。信頼段階と見直し期限の判定はどうなりますか。さらに、冒頭のYAMLを読み返して、文書の状態も確認しましょう。</p>
+<p><strong>解答例</strong>　文書の状態は <code>stable</code> のままです。確認記録はすべて4月6日の改訂より前なので、信頼段階は <code>unverified</code> に変わります。また、7月1日には見直し期限を迎えるため、内容の再確認が必要です。</p>
 <p><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md#L297-L371">公式仕様 §5.2–5.5　信頼と鮮度</a>　／　<a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md#L421-L438">§7　作成者と確認者の表記</a></p><section class="quiz" data-number="8" data-correct="3">
-<h2>確認問題</h2><p>最後に意味を変えた時刻は10時です。同日の9時に個人が、10時ちょうどに自動処理が確認しました。今の信頼段階はどれでしょう。</p><div class="options"><button data-answer="1"><b>1</b>human-reviewed</button><button data-answer="2"><b>2</b>unverified</button><button data-answer="3"><b>3</b>machine-confirmed</button></div>
-<div class="feedback" role="status"></div><div class="explain" hidden><p>更新と同時刻の確認も有効です。9時の人の確認は以前の内容に対するもので、10時の自動処理の確認だけが残ります。</p></div>
-<noscript><p>正解は3です。更新と同時刻の確認も有効です。9時の人の確認は以前の内容に対するもので、10時の自動処理の確認だけが残ります。</p></noscript></section>
+<h2>確認問題</h2><p>午前9時に担当者が文書を確認しました。午前10時に内容が変わり、変更と同時に自動処理が新しい内容を確認しました。この文書の信頼段階はどれでしょうか。</p><div class="options"><button data-answer="1"><b>1</b>human-reviewed</button><button data-answer="2"><b>2</b>unverified</button><button data-answer="3"><b>3</b>machine-confirmed</button></div>
+<div class="feedback" role="status"></div><div class="explain" hidden><p>午前9時に担当者が確認したのは変更前の内容です。午前10時の変更と同時に自動処理が確認した記録だけが、今回の判定に使われます。</p></div>
+<noscript><p>正解は3です。午前9時に担当者が確認したのは変更前の内容です。午前10時の変更と同時に自動処理が確認した記録だけが、今回の判定に使われます。</p></noscript></section>
 <div class="pager"><a class="button" href="lesson-07.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> 前の章</a><a class="button primary" href="lesson-09.html">次の章へ<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
 </article></div></main>
 <footer><div class="wrap"><span>OKF 日本語ガイド <small>非公式教材 · v0.3</small></span><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md">公式仕様 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/dev-kossy/open-knowledge-format-ja">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>

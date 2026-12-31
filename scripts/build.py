@@ -141,11 +141,11 @@ for i, (title, sub, symbol, ids) in enumerate(PARTS, 1):
 <div class="pager"><a class="button" href="{prev}">{icon("back")} {"前の章" if n > 1 else "コース一覧"}</a><a class="button primary" href="{nxt}">{"次の章へ" if n < len(lessons) else "リファレンスへ"}{icon("arrow")}</a></div>
 </article></div>""")
 
-page("index.html", "Open Knowledge Format 入門", "エンジニアとAI開発者のためのOKF v0.3日本語教材。MarkdownとYAMLを使って人とAIが共有できる知識を設計し、Pythonで読み書きと検証を試せます。", f"""
+page("index.html", "Open Knowledge Format 入門", "エンジニアとAI開発者のためのOKF v0.3日本語ガイドです。業務知識をMarkdownとYAMLで記述し、Pythonで文書を読み書きする方法を学びます。", f"""
 <section class="hero"><div class="wrap intro">
 <div class="heroText"><div class="mono label"><i></i>DEVELOPER GUIDE <span>v0.3</span></div>
 <h1>Open Knowledge<br>Format <em>入門</em></h1>
-<p>人とAIが共有できる知識を、MarkdownとYAMLで設計する。<br class="wide">OKFの基本からPythonでの実装まで学べる日本語ガイドです。</p>
+<p>OKFは、人とAIが業務知識を共有するための仕様です。<br class="wide">文書の書き方からPythonでの実装まで、順を追って解説します。</p>
 <div class="buttons"><a href="lesson-01.html" id="begin" class="button primary"><span>学習を始める</span>{icon('arrow',19)}</a><a href="lab.html" class="button">{icon('terminal',20)}実習ラボを開く</a></div></div>
 <img class="heroArt" alt="Markdown、YAML、リンクを重ねて知識を表す構造図" width="560" height="410" src="web/stack.svg">
 </div></section>
@@ -178,21 +178,21 @@ options = "".join(f'<option value="{f}">{f}</option>' for f in files)
 sources = "".join(f'<template id="src-{f}">{esc(read("examples/"+f))}</template>' for f in files)
 lab = f"""
 <div class="wrap lab"><div class="mono eyebrow">HANDS-ON LAB</div><h1>実習ラボ</h1>
-<p>サンプルを読み、コンセプトを作って、確認履歴の読み方を試せます。入力はブラウザ内で処理します。</p>
-<div class="tabs"><a href="#bundle">サンプルを読む</a><a href="#editor">文書を作る</a><a href="#trust">信頼段階を試す</a></div>
+<p>文書の例を読んだり、自分で書いたりしながら、OKFの仕組みを確かめましょう。入力した内容はブラウザ内でのみ処理します。</p>
+<div class="tabs"><a href="#bundle">サンプルを読む</a><a href="#editor">文書を作る</a><a href="#trust">信頼段階を確かめる</a></div>
 <section id="bundle"><h2>サンプルを読む</h2>
-<p>第2部の青葉書店では、同じ売上でも返金の扱いで数字が変わる理由を調べます。総合演習の解答は retry/ にあります。</p>
+<p>第2部では、架空の書店「青葉書店」の日報を扱います。まずは <code>aoba/index.md</code> を開き、文書の下にある「指標」から売上の定義をたどってみましょう。第15章の解答例は <a href="#file-retry/index.md">注文APIの手順書</a> です。</p>
 <div class="filebar"><select id="file" aria-label="表示するファイル">{options}</select><a href="visualizer.html">青葉書店のグラフ {icon("up",16)}</a></div>
 <pre><code id="source"></code></pre><div class="filebar"><div id="relations"></div><a id="raw" href="{REPO}/tree/main/examples">GitHub で見る {icon("up",15)}</a></div>{sources}</section>
-<section id="editor"><h2>文書を作る</h2><p>新しい文書のひな型を作り、Markdownで保存します。入力値を変えると出力が更新されます。</p>
-<div class="workbench"><form id="concept"><label>種類（type）<input id="kind" value="Playbook" required></label><label>タイトル<input id="title" value="再試行の手順"></label><label>本文<textarea id="body" rows="4">元の冪等キーがある場合のみ、同じキーで1回まで再試行する。</textarea></label>
+<section id="editor"><h2>文書を作る</h2><p>種類、タイトル、本文を入力すると、Markdownのプレビューが更新されます。「Markdownを保存」を押すと、文書を <code>concept.md</code> という名前でダウンロードします。</p>
+<div class="workbench"><form id="concept"><label>種類（type）<input id="kind" value="Playbook" required></label><label>タイトル<input id="title" value="再試行の手順"></label><label>本文<textarea id="body" rows="4">最初の注文と同じ冪等キーを使う場合に限り、1回だけ再試行する。</textarea></label>
 <button class="button primary" type="submit">{icon('download')} Markdownを保存</button></form>
 <pre><code id="output"></code></pre></div></section>
-<section id="trust"><h2>信頼段階を試す</h2><p>各日付はUTC午前0時です。日付を変えて、更新前の確認と見直し期限が別々に効くことを試してください。</p>
-<div class="workbench"><form id="events"><label>最終変更日<input required type="date" id="changed" value="2026-04-03"></label><label>人の確認日（省略可）<input type="date" id="human" value="2026-04-05"></label><label>自動確認日（省略可）<input type="date" id="machine" value="2026-04-04"></label><label>見直し期限（省略可）<input type="date" id="stale" value="2026-07-01"></label><label>判定日<input type="date" required id="now" value="2026-07-01"></label>
+<section id="trust"><h2>信頼段階を確かめる</h2><p>最終変更日を4月6日に変えて、信頼段階がどう変わるかを見てみましょう。次に、判定日を6月30日に戻し、再確認が必要かどうかを確かめてください。日付はすべて午前0時（UTC）として扱います。</p>
+<div class="workbench"><form id="events"><label>最終変更日<input required type="date" id="changed" value="2026-04-03"></label><label>担当者の確認日（省略可）<input type="date" id="human" value="2026-04-05"></label><label>自動確認日（省略可）<input type="date" id="machine" value="2026-04-04"></label><label>見直し期限（省略可）<input type="date" id="stale" value="2026-07-01"></label><label>判定日<input type="date" required id="now" value="2026-07-01"></label>
 <button class="button" type="reset">初期値に戻す</button></form><div class="verdict" role="status"></div></div></section>
 </div>"""
-page("lab.html", "実習ラボ", "バンドルを読み、OKF文書を作成し、確認履歴と信頼段階の関係を試す。", lab, "lab")
-for anchor, title, body in [("bundle", "サンプルを読む", "バンドル 青葉書店 API 再試行 グラフ"), ("editor", "文書を作る", "Markdown エディター ダウンロード"), ("trust", "信頼段階を試す", "鮮度 trust tier stale_after")]:
+page("lab.html", "実習ラボ", "OKFのサンプルを読み、自分で文書を書いてみましょう。日付を変えると、確認履歴が信頼段階にどう影響するかがわかります。", lab, "lab")
+for anchor, title, body in [("bundle", "サンプルを読む", "バンドル 青葉書店 API 再試行 グラフ"), ("editor", "文書を作る", "Markdown エディター ダウンロード"), ("trust", "信頼段階を確かめる", "鮮度 trust tier stale_after")]:
     data.append([title, "lab.html#"+anchor, "実習ラボ", body])
 write("web/search-data.js", "window.searchData = "+json.dumps(data, ensure_ascii=False, indent=1)+";\n")

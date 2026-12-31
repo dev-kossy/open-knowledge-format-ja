@@ -104,7 +104,7 @@ for (const button of all("[data-answer]")) {
     if (correct) {
       done.add(Number(quiz.dataset.number));
       try { localStorage.setItem(progressKey,JSON.stringify([...done])); } catch {
-        $(".feedback").textContent += " 進捗を保存できない環境です。";
+        $(".feedback").textContent += " このブラウザには進捗を保存できませんでした。";
       }
       refresh();
     }
@@ -209,15 +209,15 @@ if ($("#file")) {
     const [changed,human,machine,stale,now] = all("#events input").map(e => e.valueAsNumber);
     const verdict = $(".verdict");
     if (!Number.isFinite(changed) || !Number.isFinite(now) || changed > now) {
-      verdict.textContent = "最終変更日と、それ以降の判定日を指定してください。";
+      verdict.textContent = "最終変更日と判定日を入力してください。判定日には最終変更日以降の日付を指定します。";
       return;
     }
     const current = time => time >= changed && time <= now;
     const tier = current(human) ? "human-reviewed" : current(machine) ? "machine-confirmed" : "unverified";
-    const freshness = !Number.isFinite(stale) ? "見直し期限が未設定です。" : now >= stale ? "期限に達したため再確認が必要です。" : "見直し期限の前です。";
-    const why = current(human) ? "変更後（同時刻を含む）に人が確認しました。" :
-      current(machine) ? "変更後に有効なのは自動処理の確認だけです。" : "変更後に有効な確認がありません。";
-    verdict.replaceChildren(make("b", tier), make("p",why),make("strong",freshness),make("p","判定日より後の確認は含めません。"));
+    const freshness = !Number.isFinite(stale) ? "見直し期限は未設定です。" : now >= stale ? "見直し期限を迎えたため、再確認が必要です。" : "見直し期限はまだ先です。";
+    const why = current(human) ? "担当者が、現在の内容を確認しています。" :
+      current(machine) ? "現在の内容を確認したのは自動処理だけです。" : "現在の内容については、まだ確認の記録がありません。";
+    verdict.replaceChildren(make("b", tier), make("p",why),make("strong",freshness),make("p","最終変更日から判定日までの確認記録をもとに判定しています。"));
   }
   $("#events").oninput = estimate;
   $("#events").onreset = () => setTimeout(estimate,0);

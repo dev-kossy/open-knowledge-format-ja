@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>1枚のコンセプトを書く | OKF 日本語ガイド</title>
-<meta name="description" content="この部では、AIに指標の意味を正しく伝えるために、業務ルールとデータの関係を記述します。例題は架空の青葉書店の日報です。小さなデータで正解を手計算できるので、文書に書いた定義と実行結果を比較できます。 なぜ定義を別のファイルに残すのか 青葉書店の店長">
+<title>初めてのコンセプトを書く | OKF 日本語ガイド</title>
+<meta name="description" content="架空の書店「青葉書店」の日報を例に、売上の計算方法を文書に残してみましょう。 同じ日の売上が300円違うのはなぜか 店長が4月10日の売上を尋ねたところ、レジ担当者は「2,000円」、経理担当者は「1,700円」と答えました。2人が見た レジの記録 ">
 <link rel="icon" href="web/mark.svg"><link rel="stylesheet" href="web/site.css">
 <script defer src="web/search-data.js"></script><script defer src="web/site.js"></script>
 </head><body>
@@ -12,19 +12,17 @@
 <div class="actions"><button class="search" aria-label="サイト内検索"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><span>検索する</span><kbd>/</kbd></button><a class="github" href="https://github.com/dev-kossy/open-knowledge-format-ja" aria-label="GitHub リポジトリ"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.7 1.26 3.36.96.11-.75.41-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.71 0-1.26.45-2.3 1.19-3.1-.12-.29-.51-1.47.11-3.06 0 0 .98-.31 3.18 1.18a11.13 11.13 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.77.12 3.06.74.8 1.19 1.84 1.19 3.1 0 4.44-2.71 5.41-5.29 5.7.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.79.56A11.55 11.55 0 0 0 12 .7Z"/></svg></a><button class="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div>
 </div></header>
 <main id="main">
-<div class="wrap layout"><aside><a href="index.html#course"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> コース一覧</a><div><b>01　OKFを知る</b><a class="lesson " href="lesson-01.html" data-id="1"><span>01</span>なぜ知識に共通の形式が必要か<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-02.html" data-id="2"><span>02</span>RAG・MCP・Skillsとの関係<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>02　まず試す</b><a class="lesson now" href="lesson-03.html" data-id="3"><span>03</span>1枚のコンセプトを書く<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-04.html" data-id="4"><span>04</span>バンドルをAIと一緒に読む<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>03　基本仕様を理解する</b><a class="lesson " href="lesson-05.html" data-id="5"><span>05</span>目次とリンクでつなぐ<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-06.html" data-id="6"><span>06</span>仕様への適合と警告を区別する<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>04　知識の信頼性を管理する</b><a class="lesson " href="lesson-07.html" data-id="7"><span>07</span>一文ごとに出典を示す<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-08.html" data-id="8"><span>08</span>確認履歴と鮮度を読む<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-09.html" data-id="9"><span>09</span>数字がどう計算されたか確かめる<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>05　Pythonで実装する</b><a class="lesson " href="lesson-10.html" data-id="10"><span>10</span>Pythonで知識を読み、グラフを作る<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-11.html" data-id="11"><span>11</span>Producerを実装し、出力を検査する<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>06　AIと連携する</b><a class="lesson " href="lesson-12.html" data-id="12"><span>12</span>公式スキルで生成と回答を分ける<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-13.html" data-id="13"><span>13</span>RAGとMCPで根拠を引き渡す<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>07　実務に応用する</b><a class="lesson " href="lesson-14.html" data-id="14"><span>14</span>プロジェクトに合う分け方を選ぶ<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-15.html" data-id="15"><span>15</span>総合演習　障害対応の知識を配る<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></aside><article class="prose">
+<div class="wrap layout"><aside><a href="index.html#course"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> コース一覧</a><div><b>01　OKFを知る</b><a class="lesson " href="lesson-01.html" data-id="1"><span>01</span>知識の共有にOKFを使う理由<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-02.html" data-id="2"><span>02</span>AIが文書を探して回答するまで<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>02　まず試す</b><a class="lesson now" href="lesson-03.html" data-id="3"><span>03</span>初めてのコンセプトを書く<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-04.html" data-id="4"><span>04</span>文書をつなぎ、AIの回答を確かめる<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>03　基本仕様を理解する</b><a class="lesson " href="lesson-05.html" data-id="5"><span>05</span>目次とリンクで文書をつなぐ<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-06.html" data-id="6"><span>06</span>警告とエラーを読み分ける<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>04　知識の信頼性を管理する</b><a class="lesson " href="lesson-07.html" data-id="7"><span>07</span>記述の根拠を脚注で示す<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-08.html" data-id="8"><span>08</span>確認履歴と見直し期限を読み解く<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-09.html" data-id="9"><span>09</span>SQLの集計結果と日報を照合する<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>05　Pythonで実装する</b><a class="lesson " href="lesson-10.html" data-id="10"><span>10</span>Pythonでコンセプトの関係をたどる<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-11.html" data-id="11"><span>11</span>Pythonで指標の定義を書き出す<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>06　AIと連携する</b><a class="lesson " href="lesson-12.html" data-id="12"><span>12</span>文書を書くAIと質問に答えるAI<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-13.html" data-id="13"><span>13</span>検索結果から現行の定義をたどる<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div><div><b>07　実務に応用する</b><a class="lesson " href="lesson-14.html" data-id="14"><span>14</span>どこまでを1つのコンセプトにするか<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><a class="lesson " href="lesson-15.html" data-id="15"><span>15</span>総合演習　注文APIの再試行手順<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></aside><article class="prose">
 <a class="crumb" href="index.html#course">学習コース</a>　/　まず試す
-<div class="mono eyebrow">PART 02　/　LESSON 03</div><h1>1枚のコンセプトを書く</h1>
-<p>この部では、AIに指標の意味を正しく伝えるために、業務ルールとデータの関係を記述します。例題は架空の青葉書店の日報です。小さなデータで正解を手計算できるので、文書に書いた定義と実行結果を比較できます。</p>
-<h2>なぜ定義を別のファイルに残すのか</h2>
-<p>青葉書店の店長が「4月10日の売上は？」と尋ねました。レジ担当は2,000円、経理担当は1,700円と答えます。2人は同じ記録を見ています。どちらも計算が合うのはなぜでしょう。</p>
-<h3>4行の記録を読む</h3>
-<p><a href="lab.html#file-aoba/data/register.csv">レジ記録</a>から、4月10日の処理を抜き出しました。金額はすべて正の数で保存されています。</p>
+<div class="mono eyebrow">PART 02　/　LESSON 03</div><h1>初めてのコンセプトを書く</h1>
+<p>架空の書店「青葉書店」の日報を例に、売上の計算方法を文書に残してみましょう。</p>
+<h2>同じ日の売上が300円違うのはなぜか</h2>
+<p>店長が4月10日の売上を尋ねたところ、レジ担当者は「2,000円」、経理担当者は「1,700円」と答えました。2人が見た<a href="lab.html#file-aoba/data/register.csv">レジの記録</a>は同じです。</p>
 <div class="tabwrap"><table>
 <thead>
 <tr>
-<th>時系列</th>
-<th>処理</th>
+<th>処理ID</th>
+<th>処理の内容</th>
 <th style="text-align: right;">金額</th>
 </tr>
 </thead>
@@ -41,77 +39,59 @@
 </tr>
 <tr>
 <td>R04</td>
-<td>決済前に取消</td>
+<td>決済前に会計を取り消し</td>
 <td style="text-align: right;">500円</td>
 </tr>
 <tr>
 <td>R05</td>
-<td>前日に売った本を返金</td>
+<td>前日に販売した本の代金を返金</td>
 <td style="text-align: right;">300円</td>
 </tr>
 </tbody>
 </table></div>
-<p>レジ担当が答えたのは、成立した販売の合計です。1,200円と800円を足して2,000円。経理担当は、そこから当日処理した返金300円を引いています。取消の500円は、どちらにも入りません。</p>
-<p>次の担当者が迷わないように、経理の集計に <strong>日別純売上</strong> という名前を付けます。いつ返金を引くか、誰が決めたか、どの表を使うかも一緒に残しましょう。</p>
-<h2>最小の文書を作る</h2>
-<p>新しいフォルダ <code>my-shop</code> を作り、その中に <code>metrics</code> フォルダを作ります。次の内容を <code>metrics/net-sales.md</code> という名前でUTF-8で保存してください。最初は必須項目だけで始めましょう。</p>
+<p>レジ担当者は、販売した本の代金を合計しました。1,200円と800円を足すと、2,000円です。決済前に取り消した500円は売上に含めません。</p>
+<p>経理担当者は、そこから当日の返金額300円を引きました。青葉書店では、前日に売った本でも、代金を返した日の売上から返金額を引く決まりです。したがって、日報に載る金額は1,700円です。</p>
+<p>差額の300円は、2人が「売上」という言葉を別々の意味で使っていたために生じました。混同を避けるため、経理が日報に載せる金額を <strong>日別純売上</strong> と呼び、計算方法を文書に残しましょう。</p>
+<h2>定義をMarkdownファイルに書く</h2>
+<p>作業用に <code>my-shop</code> フォルダを作り、その中に <code>metrics</code> フォルダを用意してください。次の内容をUTF-8で <code>my-shop/metrics/net-sales.md</code> に保存します。</p>
 <pre><code class="language-markdown">---
 type: Metric
 ---
 
 # 日別純売上
 
-その日に成立した販売額から、同日の返金額を引く。取消は含めない。
+その日の販売額の合計から、同じ日に返金した金額を差し引く。
+決済前に取り消した取引は集計に含めない。
 </code></pre>
-<p>1行目の <code>---</code> から次の <code>---</code> までが <strong>フロントマター</strong> です。項目名と値を組にしたYAMLで書きます。区切りの行には前後に空白を入れず、先頭に空行を置きません。同じ項目名を同じ階層で重複させないでください。</p>
-<p>後半がMarkdownの <strong>本文</strong> です。<code>#</code> で見出しを付け、文章、表、コード例を書けます。ここでは、返金をどの日に反映するかが最も大切です。</p>
-<h2>検索に使う情報を足す</h2>
-<p>フロントマターの内側を、次のように置き換えます。YAMLでは <code>:</code> の後ろに半角空白を入れます。</p>
+<p>これで、日別純売上を説明するコンセプトが1つできました。</p>
+<p>冒頭の <code>---</code> で囲んだ部分が <strong>フロントマター</strong> です。<code>type: Metric</code> は、この文書が指標（Metric）を説明していることを示します。すべてのコンセプトに共通して必要な項目は <code>type</code> だけです。</p>
+<p>その下がMarkdownの <strong>本文</strong> です。ここでは、先ほどの300円をいつ差し引くのかが伝わるように、返金日の扱いを明記しました。</p>
+<h2>一覧から目的の文書を見つけやすくする</h2>
+<p>指標が増えてくると、ファイル名だけで目当ての文書を選ぶのは大変です。そこで、一覧に表示する名前や短い説明を加えます。2つの <code>---</code> の間を次の内容に置き換えてください。</p>
 <pre><code class="language-yaml">type: Metric
 title: 日別純売上
-description: その日に成立した販売額から、同日の返金額を引いた金額。
+description: その日の販売額の合計から当日の返金額を引いたもの。
 tags: [売上, 日次]
 x-aoba-unit: JPY
 </code></pre>
-<div class="tabwrap"><table>
-<thead>
-<tr>
-<th>項目</th>
-<th>何に使うか</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>type</code></td>
-<td>文書の種類。すべてのコンセプトに必要な唯一の共通キー</td>
-</tr>
-<tr>
-<td><code>title</code></td>
-<td>一覧や検索結果で見せる名前</td>
-</tr>
-<tr>
-<td><code>description</code></td>
-<td>開く前に内容を判断できる一文</td>
-</tr>
-<tr>
-<td><code>tags</code></td>
-<td>種類をまたいで探すための短い語のリスト</td>
-</tr>
-<tr>
-<td><code>x-aoba-unit</code></td>
-<td>青葉書店が独自に付けた通貨単位</td>
-</tr>
-</tbody>
-</table></div>
-<p><code>Metric</code> は例です。種類に固定の一覧はなく、独自の種類も使えます。独自項目には <code>x-作り手-名前</code> の形が推奨されます。読み手は未知のキーを受け入れ、文書を更新する作り手は未知のキーを残します。</p>
-<p>実在の表やAPIの説明には、それ自体を指す <code>resource</code> を付けられます。抽象的な指標の根拠を示す方法は<a href="lesson-07.html">第7章</a>で扱います。</p>
-<h2>やってみよう</h2>
-<p>同じバンドル内に <code>tables/register.md</code> を作るとします。1行が何を表すか、返金の符号はどうかを明記してください。</p>
-<p><strong>照合の目安</strong>　<a href="lab.html#file-aoba/tables/register.md">完成例のレジ記録</a>と比べてください。列の説明が本文にあり、検索に使う種類や短い要約がフロントマターにあります。ブラウザでは<a href="lab.html#editor">実習ラボ</a>から自分の文書を作成できます。</p>
-<p><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md#L120-L183">公式仕様 §4　コンセプトの構文</a></p><section class="quiz" data-number="3" data-correct="3">
-<h2>確認問題</h2><p>通常のコンセプトとして認識されるのはどのファイルでしょう。いずれも予約名ではないとします。</p><div class="options"><button data-answer="1"><b>1</b>本文に見出しがあり、フロントマターがない sales.md</button><button data-answer="2"><b>2</b>フロントマターに title だけがある sales.md</button><button data-answer="3"><b>3</b>フロントマターに type: Metric だけがある sales.md</button></div>
-<div class="feedback" role="status"></div><div class="explain" hidden><p>空でない種類が目印です。1と2は読み手がコンセプトとして扱わない文書です。こうした文書が混じっていても、それだけでバンドル全体が仕様違反になることはありません。</p></div>
-<noscript><p>正解は3です。空でない種類が目印です。1と2は読み手がコンセプトとして扱わない文書です。こうした文書が混じっていても、それだけでバンドル全体が仕様違反になることはありません。</p></noscript></section>
+<p>一覧に <code>title</code> と <code>description</code> があれば、ファイルを開かずに、返金額を引くかどうかがわかります。<code>tags</code> は、「売上」に関係する文書や「日次」で集計する指標を絞り込むときに使います。</p>
+<p>最後の <code>x-aoba-unit</code> は、金額の単位が日本円であることを示すために青葉書店が追加した項目です。独自の項目には <code>x-&lt;作り手の名前&gt;-&lt;項目名&gt;</code> という形式が推奨されています。</p>
+<p>種類の名前も自由に決められます。たとえば、指標には <code>Metric</code>、データの表には <code>Table</code> を使うと決めておけば、チーム内で表記がそろいます。</p>
+<h2>書き方を確認する</h2>
+<p>フロントマターを保存する前に、次の3点を確認しましょう。</p>
+<ul>
+<li>1行目は <code>---</code> だけにする。区切りの行に空白を入れない。</li>
+<li><code>type: Metric</code> のように、項目名の後に半角コロンと半角スペースを入れる。</li>
+<li>同じ階層で項目名を重複させない。</li>
+</ul>
+<h2>練習　レジ記録の説明を書く</h2>
+<p>次は、日別純売上の計算に使う表を説明してみましょう。<code>type</code> には <code>Table</code> と書きます。本文には「1行が何を表すか」「返金額を正の数と負の数のどちらで記録するか」を書いてください。</p>
+<p><a href="lab.html#editor">実習ラボ</a>で試す場合は、種類を <code>Table</code> に、タイトルを「レジ記録」に変更します。手元のエディターを使う場合は、<code>my-shop</code> の下に <code>tables</code> フォルダを作り、<code>register.md</code> という名前で保存してください。</p>
+<p>書き終えたら、<a href="lab.html#file-aoba/tables/register.md">レジ記録の記入例</a>と比べましょう。次章では、日別純売上の定義から、この表の説明へリンクを張ります。</p>
+<p><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md#L120-L183">公式仕様 §4　コンセプトの書き方</a></p><section class="quiz" data-number="3" data-correct="3">
+<h2>確認問題</h2><p>次のうち、OKFでコンセプトとして扱われる sales.md はどれでしょうか。</p><div class="options"><button data-answer="1"><b>1</b>本文に見出しがあり、フロントマターはない</button><button data-answer="2"><b>2</b>フロントマターに title だけがある</button><button data-answer="3"><b>3</b>フロントマターに type: Metric だけがある</button></div>
+<div class="feedback" role="status"></div><div class="explain" hidden><p>コンセプトの種類を表す <code>type</code> に値が入っているのは3だけです。見出しや <code>title</code> は文書の名前を示すもので、種類を示す <code>type</code> とは役割が違います。</p></div>
+<noscript><p>正解は3です。コンセプトの種類を表す <code>type</code> に値が入っているのは3だけです。見出しや <code>title</code> は文書の名前を示すもので、種類を示す <code>type</code> とは役割が違います。</p></noscript></section>
 <div class="pager"><a class="button" href="lesson-02.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg> 前の章</a><a class="button primary" href="lesson-04.html">次の章へ<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
 </article></div></main>
 <footer><div class="wrap"><span>OKF 日本語ガイド <small>非公式教材 · v0.3</small></span><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md">公式仕様 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/dev-kossy/open-knowledge-format-ja">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>

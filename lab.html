@@ -2,7 +2,7 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>実習ラボ | OKF 日本語ガイド</title>
-<meta name="description" content="バンドルを読み、OKF文書を作成し、確認履歴と信頼段階の関係を試す。">
+<meta name="description" content="OKFのサンプルを読み、自分で文書を書いてみましょう。日付を変えると、確認履歴が信頼段階にどう影響するかがわかります。">
 <link rel="icon" href="web/mark.svg"><link rel="stylesheet" href="web/site.css">
 <script defer src="web/search-data.js"></script><script defer src="web/site.js"></script>
 </head><body>
@@ -13,18 +13,18 @@
 </div></header>
 <main id="main">
 <div class="wrap lab"><div class="mono eyebrow">HANDS-ON LAB</div><h1>実習ラボ</h1>
-<p>サンプルを読み、コンセプトを作って、確認履歴の読み方を試せます。入力はブラウザ内で処理します。</p>
-<div class="tabs"><a href="#bundle">サンプルを読む</a><a href="#editor">文書を作る</a><a href="#trust">信頼段階を試す</a></div>
+<p>文書の例を読んだり、自分で書いたりしながら、OKFの仕組みを確かめましょう。入力した内容はブラウザ内でのみ処理します。</p>
+<div class="tabs"><a href="#bundle">サンプルを読む</a><a href="#editor">文書を作る</a><a href="#trust">信頼段階を確かめる</a></div>
 <section id="bundle"><h2>サンプルを読む</h2>
-<p>第2部の青葉書店では、同じ売上でも返金の扱いで数字が変わる理由を調べます。総合演習の解答は retry/ にあります。</p>
+<p>第2部では、架空の書店「青葉書店」の日報を扱います。まずは <code>aoba/index.md</code> を開き、文書の下にある「指標」から売上の定義をたどってみましょう。第15章の解答例は <a href="#file-retry/index.md">注文APIの手順書</a> です。</p>
 <div class="filebar"><select id="file" aria-label="表示するファイル"><option value="aoba/computations/index.md">aoba/computations/index.md</option><option value="aoba/computations/net-sales.md">aoba/computations/net-sales.md</option><option value="aoba/data/register.csv">aoba/data/register.csv</option><option value="aoba/index.md">aoba/index.md</option><option value="aoba/log.md">aoba/log.md</option><option value="aoba/metrics/index.md">aoba/metrics/index.md</option><option value="aoba/metrics/net-sales.md">aoba/metrics/net-sales.md</option><option value="aoba/metrics/sales-v1.md">aoba/metrics/sales-v1.md</option><option value="aoba/policies/index.md">aoba/policies/index.md</option><option value="aoba/policies/sales.md">aoba/policies/sales.md</option><option value="aoba/tables/index.md">aoba/tables/index.md</option><option value="aoba/tables/register.md">aoba/tables/register.md</option><option value="aoba/tools/attest.py">aoba/tools/attest.py</option><option value="aoba/tools/net-sales.sql">aoba/tools/net-sales.sql</option><option value="aoba/tools/run.py">aoba/tools/run.py</option><option value="retry/index.md">retry/index.md</option><option value="retry/playbooks/retry-v1.md">retry/playbooks/retry-v1.md</option><option value="retry/playbooks/retry.md">retry/playbooks/retry.md</option><option value="retry/source.txt">retry/source.txt</option></select><a href="visualizer.html">青葉書店のグラフ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 <pre><code id="source"></code></pre><div class="filebar"><div id="relations"></div><a id="raw" href="https://github.com/dev-kossy/open-knowledge-format-ja/tree/main/examples">GitHub で見る <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><template id="src-aoba/computations/index.md"># 計算
 
-* [日別純売上の集計](net-sales.md) - 営業日を1日指定し、レジ記録から日別純売上を円で求める。
+* [日別純売上の集計](net-sales.md) - レジの記録をもとに、指定した日の純売上を計算する。
 </template><template id="src-aoba/computations/net-sales.md">---
 type: Attested Computation
 title: 日別純売上の集計
-description: 営業日を1日指定し、レジ記録から日別純売上を円で求める。
+description: レジの記録をもとに、指定した日の純売上を計算する。
 runtime: sqlite
 parameters:
   - { name: day, type: date, required: true }
@@ -40,9 +40,9 @@ sources:
 
 # 日別純売上の集計
 
-[レジ記録](../tables/register.md)に対して[集計SQL](../tools/net-sales.sql)を実行する。`day` は店舗の営業日で、形式は `YYYY-MM-DD`。結果は円単位の整数。
+[集計SQL](../tools/net-sales.sql)の `day` に対象の営業日を `YYYY-MM-DD` 形式で指定する。SQLは[レジ記録](../tables/register.md)を集計し、純売上を円単位の整数で返す。
 
-教材用の実行プログラムは、SQLiteの実行記録をメモリ内に保存する。照合プログラムは別に組み立てたSQLと、この実行記録を照合する。配布するバンドルには実行結果を保存しない。
+実行プログラムは、SQLiteで実行したSQLと集計結果をメモリに保存する。照合プログラムは、実際に使ったSQLが承認済みのSQLと一致するか、表示額が集計結果と一致するかを確かめる。実行時の記録は配布用のバンドルに含めない。
 </template><template id="src-aoba/data/register.csv">event_id,day,kind,amount_yen
 R01,2026-04-09,sale,300
 R02,2026-04-10,sale,1200
@@ -52,20 +52,20 @@ R05,2026-04-10,refund,300
 </template><template id="src-aoba/index.md">---
 okf_version: &quot;0.3&quot;
 title: 青葉書店の売上ノート
-description: 架空の書店のレジ記録から、日別純売上の定義と計算を調べる教材です。
+description: 青葉書店の日報に載せる売上の定義と計算方法をまとめた教材です。
 ---
 
 # 売上を調べる
 
 * [指標](metrics/index.md) - 日別純売上と旧指標の違いを調べる。
-* [業務ルール](policies/index.md) - 返金や取消の扱いを確認する。
-* [データ](tables/index.md) - レジ記録の列と粒度を調べる。
-* [計算](computations/index.md) - 日付を指定して集計する。
+* [業務ルール](policies/index.md) - 返金や取り消しを日報にどう反映するかを確認する。
+* [データ](tables/index.md) - レジの記録で、1行が何を表し、各列に何が入るかを調べる。
+* [計算](computations/index.md) - 指定した日の純売上を求めるSQLを確認する。
 
 # 記録
 
-* [更新履歴](log.md) - 演習用の変更履歴を読む。
-* [レジ記録の例](data/register.csv) - 2日分の架空データを見る。
+* [更新履歴](log.md) - 集計方法がいつ、どう変わったかを調べる。
+* [レジ記録の例](data/register.csv) - 4月9日と10日の取引をCSVで見る。
 </template><template id="src-aoba/log.md"># 青葉書店の更新履歴
 
 ## 2026-04-05
@@ -74,16 +74,16 @@ description: 架空の書店のレジ記録から、日別純売上の定義と�
 
 ## 2026-04-03
 
-* [営業日ごとの集計規則](policies/sales.md)に合わせ、返金を処理日の売上から引くことを明記した。
-* [旧指標](metrics/sales-v1.md)を廃止し、後継の指標への参照を追加した。
+* [営業日ごとの集計規則](policies/sales.md)に合わせ、返金額を返金日の売上から引くと明記した。
+* [旧指標](metrics/sales-v1.md)を廃止し、新しい指標へのリンクを追加した。
 </template><template id="src-aoba/metrics/index.md"># 指標
 
-* [日別純売上](net-sales.md) - その日に成立した販売額から、同日の返金額を引いた金額。
-* [旧・日別売上](sales-v1.md) - 販売だけを合計した旧指標。過去の報告書の再現に使う。
+* [日別純売上](net-sales.md) - その日の販売額の合計から当日の返金額を引いたもの。
+* [旧・日別売上](sales-v1.md) - 販売額だけを合計した従来の指標。過去の日報を再現するときに使う。
 </template><template id="src-aoba/metrics/net-sales.md">---
 type: Metric
 title: 日別純売上
-description: その日に成立した販売額から、同日の返金額を引いた金額。
+description: その日の販売額の合計から当日の返金額を引いたもの。
 tags: [売上, 日次]
 sources:
   - id: rule
@@ -103,13 +103,13 @@ x-aoba-unit: JPY
 
 # 日別純売上
 
-[レジ記録](../tables/register.md)を日本時間の営業日で絞り、販売額の合計から返金額の合計を引く。取消は集計しない。過去に売った本の返金も、返金した日に引く。[^rule]
+[レジ記録](../tables/register.md)から対象日の取引を抽出し、販売額の合計から返金額の合計を引く。決済前に取り消した取引は含めない。販売日と返金日が異なる場合も、返金した日の売上から返金額を引く。[^rule]
 
-単位は円。対象の記録がない日は0円とする。返金だけの日は負の値になり得る。
+取引がない日は0円とする。返金額が販売額を上回った日は、純売上がマイナスになる。
 
 # 計算例
 
-4月10日は、1,200円と800円の販売、500円の取消、300円の返金があった。純売上は 1,200 + 800 − 300 = 1,700 円となる。
+4月10日に販売した本の代金は1,200円と800円で、合計2,000円。決済前に取り消した500円は含めない。同じ日に300円を返金したので、純売上は2,000円から300円を引いた1,700円となる。
 
 [集計用のSQLと実行条件](../computations/net-sales.md)を参照。
 
@@ -117,16 +117,16 @@ x-aoba-unit: JPY
 </template><template id="src-aoba/metrics/sales-v1.md">---
 type: Metric
 title: 旧・日別売上
-description: 販売だけを合計した旧指標。過去の報告書の再現に使う。
+description: 販売額だけを合計した従来の指標。過去の日報を再現するときに使う。
 status: deprecated
 superseded_by: /metrics/net-sales.md
 ---
 
 # 旧・日別売上
 
-[レジ記録](../tables/register.md)の販売額を営業日ごとに合計する。返金と取消はどちらも集計から外す。
+[レジ記録](../tables/register.md)の販売額を営業日ごとに合計する。返金や決済前の取り消しは集計に含めない。
 
-新しい報告書には[日別純売上](net-sales.md)を使う。
+現在の日報には[日別純売上](net-sales.md)を使う。
 </template><template id="src-aoba/policies/index.md"># 業務ルール
 
 * [営業日ごとの集計規則](sales.md) - 販売、返金、取消を日報にどう反映するかを定める。
@@ -141,7 +141,7 @@ status: stable
 
 # 営業日ごとの集計規則
 
-営業日は日本時間の午前0時に切り替わる。1回の会計で本を何冊買っても、成立した販売は1件とする。
+営業日は日本時間の午前0時に切り替わる。本を何冊まとめて購入しても、会計が1回なら販売件数は1件と数える。
 
 | 処理 | 純売上への影響 | 販売件数への影響 |
 | --- | --- | --- |
@@ -149,32 +149,32 @@ status: stable
 | 返金 `refund` | 返金した日に減算 | 変えない |
 | 決済前の取消 `void` | 変えない | 変えない |
 
-営業日に処理がなければ、金額と件数はいずれも0とする。
+取引がない日の純売上は0円、販売件数は0件とする。
 </template><template id="src-aoba/tables/index.md"># データ
 
-* [レジ記録](register.md) - 販売、返金、取消の各処理を1行ずつ記録する。
+* [レジ記録](register.md) - 販売、返金、取り消しの各処理を1件につき1行ずつ記録する。
 </template><template id="src-aoba/tables/register.md">---
 type: Table
 title: レジ記録
-description: 販売、返金、取消の各処理を1行ずつ記録する。
+description: 販売、返金、取り消しの各処理を1件につき1行ずつ記録する。
 resource: /data/register.csv
 tags: [レジ, 日次]
 ---
 
 # レジ記録
 
-[サンプルCSV](../data/register.csv)は架空の店舗の記録。1行が1回の処理に対応する。同じ取引に対する後日の返金も独立した行になる。
+[サンプルCSV](../data/register.csv)の1行は、レジでの1回の処理を表す。後日、代金を返金した場合は、販売時の行を残して新たに返金の行を追加する。
 
 # Schema
 
 | 列名 | 内容 |
 | --- | --- |
 | `event_id` | 処理ごとの一意なID |
-| `day` | 店舗の営業日。日本時間で `YYYY-MM-DD` |
+| `day` | 処理を行った営業日。日本時間の日付を `YYYY-MM-DD` 形式で記録する |
 | `kind` | `sale`、`refund`、`void` のいずれか |
 | `amount_yen` | 税込の金額。返金も正の整数で記録する |
 
-集計時の符号は[営業日ごとの集計規則](../policies/sales.md)で決まる。
+どの金額を足し、どの金額を引くかは[営業日ごとの集計規則](../policies/sales.md)で決まる。
 </template><template id="src-aoba/tools/attest.py">&quot;&quot;&quot;青葉書店の実習専用。監査記録と承認済みの SQL は信頼できると仮定する。&quot;&quot;&quot;
 
 from datetime import date
@@ -255,14 +255,14 @@ if __name__ == &quot;__main__&quot;:
 </template><template id="src-retry/index.md">---
 okf_version: &quot;0.3&quot;
 title: 注文APIの再試行
-description: 架空の注文APIのタイムアウト時に、再試行の条件を調べる。
+description: 架空の注文APIがタイムアウトしたときに、再試行の条件を確認するための手順書。
 ---
 
 # 障害対応
 
-* [現行の再試行手順](playbooks/retry.md) - 冪等キーがある場合のみ同じキーで1回再試行する。
+* [現行の再試行手順](playbooks/retry.md) - 最初の注文と同じ冪等キーを使う場合に限り、1回だけ再試行する。
 * [旧版の再試行手順](playbooks/retry-v1.md) - 旧クライアントの挙動を再現する。
-* [支給資料](source.txt) - 教材で与えられた仕様を確認する。
+* [注文APIの仕様](source.txt) - 両方の手順書の根拠を確認する。
 </template><template id="src-retry/playbooks/retry-v1.md">---
 type: Playbook
 title: 旧版の再試行手順
@@ -276,14 +276,14 @@ sources:
 
 # v1の動作
 
-旧クライアントではタイムアウト時に最大3回まで自動再試行した。[^contract]
+タイムアウトした場合は、自動で再試行する。再試行は3回までとする。[^contract]
 現在の手順は[改訂版](retry.md)を参照する。
 
 [^contract]: [注文APIの仕様](../source.txt)
 </template><template id="src-retry/playbooks/retry.md">---
 type: Playbook
 title: 現行の再試行手順
-description: 冪等キーがある場合のみ同じキーで1回再試行する。
+description: 最初の注文と同じ冪等キーを使う場合に限り、1回だけ再試行する。
 status: stable
 sources:
   - id: contract
@@ -292,22 +292,22 @@ sources:
 
 # 注文APIでタイムアウトした場合
 
-v2で元の冪等キーがある場合は、同じキーを使って1回まで再試行する。
-キーがない場合は自動再試行を止め、担当者が注文の成立状況を調べる。[^contract]
+v2では、最初のリクエストで使った冪等キーが残っている場合に限り、同じキーで1回だけ再試行する。
+元のキーがわからない場合は自動で再試行せず、担当者が注文の成立状況を調べる。[^contract]
 
 [^contract]: [注文APIの仕様](../source.txt)
 </template><template id="src-retry/source.txt">架空の注文APIの仕様
-v1のクライアントは、タイムアウト時に最大3回まで自動再試行した。
-現行のv2では、元の冪等キーを保持している場合のみ、同じキーで1回だけ再試行できる。
-キーがない場合は自動再試行を行わず、注文の成立状況を担当者が調べる。
+v1のクライアントでは、タイムアウト時の自動再試行は3回までとする。
+現行のv2では、最初のリクエストで使った冪等キーが残っている場合に限り、同じキーで1回だけ再試行してよい。
+元のキーがない場合は自動で再試行せず、担当者が注文の成立状況を調べる。
 確認者や次の見直し日は資料に記載されていない。
 </template></section>
-<section id="editor"><h2>文書を作る</h2><p>新しい文書のひな型を作り、Markdownで保存します。入力値を変えると出力が更新されます。</p>
-<div class="workbench"><form id="concept"><label>種類（type）<input id="kind" value="Playbook" required></label><label>タイトル<input id="title" value="再試行の手順"></label><label>本文<textarea id="body" rows="4">元の冪等キーがある場合のみ、同じキーで1回まで再試行する。</textarea></label>
+<section id="editor"><h2>文書を作る</h2><p>種類、タイトル、本文を入力すると、Markdownのプレビューが更新されます。「Markdownを保存」を押すと、文書を <code>concept.md</code> という名前でダウンロードします。</p>
+<div class="workbench"><form id="concept"><label>種類（type）<input id="kind" value="Playbook" required></label><label>タイトル<input id="title" value="再試行の手順"></label><label>本文<textarea id="body" rows="4">最初の注文と同じ冪等キーを使う場合に限り、1回だけ再試行する。</textarea></label>
 <button class="button primary" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Markdownを保存</button></form>
 <pre><code id="output"></code></pre></div></section>
-<section id="trust"><h2>信頼段階を試す</h2><p>各日付はUTC午前0時です。日付を変えて、更新前の確認と見直し期限が別々に効くことを試してください。</p>
-<div class="workbench"><form id="events"><label>最終変更日<input required type="date" id="changed" value="2026-04-03"></label><label>人の確認日（省略可）<input type="date" id="human" value="2026-04-05"></label><label>自動確認日（省略可）<input type="date" id="machine" value="2026-04-04"></label><label>見直し期限（省略可）<input type="date" id="stale" value="2026-07-01"></label><label>判定日<input type="date" required id="now" value="2026-07-01"></label>
+<section id="trust"><h2>信頼段階を確かめる</h2><p>最終変更日を4月6日に変えて、信頼段階がどう変わるかを見てみましょう。次に、判定日を6月30日に戻し、再確認が必要かどうかを確かめてください。日付はすべて午前0時（UTC）として扱います。</p>
+<div class="workbench"><form id="events"><label>最終変更日<input required type="date" id="changed" value="2026-04-03"></label><label>担当者の確認日（省略可）<input type="date" id="human" value="2026-04-05"></label><label>自動確認日（省略可）<input type="date" id="machine" value="2026-04-04"></label><label>見直し期限（省略可）<input type="date" id="stale" value="2026-07-01"></label><label>判定日<input type="date" required id="now" value="2026-07-01"></label>
 <button class="button" type="reset">初期値に戻す</button></form><div class="verdict" role="status"></div></div></section>
 </div></main>
 <footer><div class="wrap"><span>OKF 日本語ガイド <small>非公式教材 · v0.3</small></span><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md">公式仕様 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/dev-kossy/open-knowledge-format-ja">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>

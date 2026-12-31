@@ -88,7 +88,7 @@ def produce():
     meta = {
         "type": "Metric",
         "title": "日別販売件数",
-        "description": "販売が成立した会計の件数。",
+        "description": "その日の販売件数。何冊売れても、会計が1回なら1件と数える。",
         "status": "draft",
         "sources": [{"id": "rule", "resource": "/policies/sales.md"}],
         "x-aoba-unit": "件",
@@ -96,14 +96,14 @@ def produce():
     body = """# 日別販売件数
 
 [レジ記録](../tables/register.md)を営業日で絞り、`kind` が `sale` の行を数える。
-返金と取消は数えず、複数冊を同時に購入しても1件とする。[^rule]
+返金や取り消しは件数に含めない。何冊まとめて購入しても、会計が1回なら1件と数える。[^rule]
 
 [^rule]: [営業日ごとの集計規則](../policies/sales.md)
 """
     front = yaml.safe_dump(meta, allow_unicode=True, sort_keys=False)
     (OUTPUT / "metrics/count.md").write_text(f"---\n{front}---\n\n{body}", encoding="utf-8")
     with (OUTPUT / "metrics/index.md").open("a", encoding="utf-8") as index:
-        index.write("* [日別販売件数](count.md) - 販売が成立した会計の件数。\n")
+        index.write("* [日別販売件数](count.md) - その日の販売件数。何冊売れても、会計が1回なら1件と数える。\n")
     print("日別販売件数の下書き metrics/count.md を作成しました。")
 
 

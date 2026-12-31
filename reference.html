@@ -13,7 +13,8 @@
 </div></header>
 <main id="main">
 <div class="wrap layout"><aside class="refnav"><b>このページの内容</b><a href="#fields">フィールド早見表</a><a href="#glossary">用語集</a><a href="#spec">仕様を原文で確かめる</a><a href="#version">バージョンと移行</a><a href="#faq">よくある質問</a><a href="#samples">サンプルコードと公式資料</a></aside><article class="prose ref">
-<div class="mono eyebrow">OKF v0.3　/　REFERENCE</div><h1>リファレンス</h1><div class="mobilelinks"><a href="#fields">フィールド早見表</a><a href="#glossary">用語集</a><a href="#spec">仕様を原文で確かめる</a><a href="#version">バージョンと移行</a><a href="#faq">よくある質問</a><a href="#samples">サンプルコードと公式資料</a></div><section id="fields"><h2>フィールド早見表</h2><input id="filter" type="search" placeholder="フィールド名や意味で絞り込む" aria-label="フィールドを絞り込む"><p id="noFields" hidden>該当するフィールドがありません。</p><p>コンセプトの共通必須キーは <code>type</code> です。「条件付き」は、該当する種類や項目を使った場合に必要になるものです。ドットはYAMLの入れ子、<code>[]</code> はリスト内の1項目を表します。</p>
+<div class="mono eyebrow">OKF v0.3　/　REFERENCE</div><h1>リファレンス</h1><div class="mobilelinks"><a href="#fields">フィールド早見表</a><a href="#glossary">用語集</a><a href="#spec">仕様を原文で確かめる</a><a href="#version">バージョンと移行</a><a href="#faq">よくある質問</a><a href="#samples">サンプルコードと公式資料</a></div><section id="fields"><h2>フィールド早見表</h2><input id="filter" type="search" placeholder="フィールド名や意味で絞り込む" aria-label="フィールドを絞り込む"><p id="noFields" hidden>該当するフィールドがありません。</p><p>すべてのコンセプトに共通して必要な項目は <code>type</code> だけです。表の「条件付き」は、特定の種類や項目を使うときに必須となることを示します。</p>
+<p>表では、項目の階層をドットで区切り、リスト内の要素を <code>[]</code> で表します。たとえば、<code>sources[].resource</code> は <code>sources</code> に列挙した各出典の <code>resource</code> を指します。</p>
 <div class="tabwrap"><table>
 <thead>
 <tr>
@@ -26,156 +27,156 @@
 <tr>
 <td><code>type</code></td>
 <td>必須</td>
-<td>種類を示す短い文字列。未知の種類も受理する</td>
+<td>コンセプトの種類を表す短い文字列。読み手は未知の種類も受け入れる</td>
 </tr>
 <tr>
 <td><code>title</code></td>
 <td>任意</td>
-<td>表示名。省略時はファイル名から補える</td>
+<td>表示名。省略時はファイル名をもとに表示名を付けてもよい</td>
 </tr>
 <tr>
 <td><code>description</code></td>
 <td>任意</td>
-<td>目次や検索結果に使う短い説明</td>
+<td>目次や検索結果に載せる短い説明</td>
 </tr>
 <tr>
 <td><code>tags</code></td>
 <td>任意</td>
-<td>文字列のリスト。文字列1つをカンマで分割しない</td>
+<td>タグのリスト。文字列が1つだけなら、カンマが含まれていても1件のタグとして扱う</td>
 </tr>
 <tr>
 <td><code>resource</code></td>
 <td>任意</td>
-<td>文書が説明する対象そのもののURIや内部パス</td>
+<td>文書が説明する対象のURIまたはバンドル内のパス</td>
 </tr>
 <tr>
 <td><code>x-&lt;producer&gt;-&lt;name&gt;</code></td>
-<td>推奨形</td>
-<td>独自キー。未知のキーは入れ子の中でも保持する</td>
+<td>任意</td>
+<td>独自の項目を追加するときに推奨される命名規則。文書を更新する際は、入れ子になった項目も含め、未知のキーと値を残す</td>
 </tr>
 <tr>
 <td><code>sources[].resource</code></td>
 <td>条件付き</td>
-<td>出典ごとに必要。URL、パス、または調査範囲の記述</td>
+<td>出典ごとに必須。資料のURL、バンドル内のパス、または調査範囲を記述する</td>
 </tr>
 <tr>
 <td><code>sources[].id</code></td>
 <td>任意</td>
-<td>脚注と結ぶ安定した識別子。本文から引用する場合に推奨</td>
+<td>出典を識別するためのID。本文で引用するときは脚注のラベルに同じIDを使う</td>
 </tr>
 <tr>
 <td><code>sources[].title</code></td>
 <td>任意</td>
-<td>人が読む出典の名前</td>
+<td>読者に示す資料の名前</td>
 </tr>
 <tr>
 <td><code>sources[].author</code></td>
 <td>任意</td>
-<td>出典を作成した個人、組織、ツール等</td>
+<td>資料を作成した人、組織、ツールなど</td>
 </tr>
 <tr>
 <td><code>sources[].last_modified</code></td>
 <td>任意</td>
-<td>出典自体の最終変更日時</td>
+<td>出典となった資料の最終更新日時</td>
 </tr>
 <tr>
 <td><code>sources[].usage_count</code></td>
 <td>任意</td>
-<td>期間内の利用回数。異種の指標を単純に順位付けしない</td>
+<td>集計期間内の利用回数。閲覧と自動実行など、性質の異なる利用回数を単純に比較しない</td>
 </tr>
 <tr>
 <td><code>usage_window</code></td>
 <td>任意</td>
-<td>利用期間を <code>from</code> と <code>to</code> で記録。各出典で上書き可</td>
+<td>利用回数の集計期間。開始日時を <code>from</code>、終了日時を <code>to</code> に指定する。出典ごとに異なる期間を指定してもよい</td>
 </tr>
 <tr>
 <td><code>generated.by</code></td>
 <td>条件付き</td>
-<td>生成情報を記録する場合に必要な作成者</td>
+<td><code>generated</code> を記録する場合に必須。コンセプトの作成者を示す</td>
 </tr>
 <tr>
 <td><code>generated.at</code></td>
 <td>任意</td>
-<td>内容の意味が最後に変わった日時</td>
+<td>文書の意味が変わるような修正を最後に行った日時</td>
 </tr>
 <tr>
 <td><code>verified[].by</code></td>
 <td>条件付き</td>
-<td>各確認記録の確認者。個人による確認は <code>human:識別子</code></td>
+<td>確認記録ごとに必須。担当者が確認した場合は <code>human:識別子</code> と書く</td>
 </tr>
 <tr>
 <td><code>verified[].at</code></td>
 <td>条件付き</td>
-<td>各確認記録の日時。作成・確認ともに時刻まで書くことを推奨</td>
+<td>確認記録ごとに必須。確認した日時。<code>generated.at</code> と比較するため、両方とも時刻まで書くことを推奨</td>
 </tr>
 <tr>
 <td><code>status</code></td>
 <td>任意</td>
-<td><code>draft</code>、<code>stable</code>（既定）、<code>deprecated</code>。未知の状態は現行扱いしない</td>
+<td><code>draft</code>（下書き）、<code>stable</code>（利用可能、既定値）、<code>deprecated</code>（廃止）。未知の値は現行のものとして扱わない</td>
 </tr>
 <tr>
 <td><code>superseded_by</code></td>
 <td>任意</td>
-<td>廃止したときの後継コンセプトのパス1件</td>
+<td>廃止したコンセプトの後継を示すパス。指定するパスは1件のみ</td>
 </tr>
 <tr>
 <td><code>stale_after</code></td>
 <td>任意</td>
-<td>この時刻以上で再確認が必要。日付だけならその日のUTC午前0時</td>
+<td>見直し期限。指定した時刻に達したら再確認する。日付だけの場合はUTCでその日の午前0時を指す</td>
 </tr>
 <tr>
 <td><code>runtime</code></td>
 <td>条件付き</td>
-<td>Attested Computation に必須。実行環境と引数の意味を定める</td>
+<td><code>Attested Computation</code> に必須。計算に使う実行環境と、引数の解釈方法を定める</td>
 </tr>
 <tr>
 <td><code>parameters[].name</code></td>
 <td>条件付き</td>
-<td>宣言した引数ごとに名前が必要</td>
+<td>引数ごとに必須。引数の名前</td>
 </tr>
 <tr>
 <td><code>parameters[].type</code></td>
 <td>条件付き</td>
-<td>宣言した引数ごとに型が必要</td>
+<td>引数ごとに必須。引数の型</td>
 </tr>
 <tr>
 <td><code>parameters[].required</code></td>
 <td>任意</td>
-<td>その引数の指定を必須にするか。既定は <code>false</code></td>
+<td>実行時にその引数の指定を必須にするかどうか。既定値は <code>false</code></td>
 </tr>
 <tr>
 <td><code>computation</code></td>
 <td>任意</td>
-<td>計算本体のパス。未指定なら本文の Computation 節の先頭のフェンス付きコード</td>
+<td>計算式やSQLを収めたファイルのパス。省略時は本文の <code>Computation</code> 節で、最初のフェンス付きコードブロックを使う</td>
 </tr>
 <tr>
 <td><code>executor.resource</code></td>
 <td>任意</td>
-<td>実行手順またはコードへの参照</td>
+<td>計算の実行手順または実行用コードの参照先</td>
 </tr>
 <tr>
 <td><code>executor.receipt</code></td>
 <td>任意</td>
-<td>実行ごとに返す証跡のフィールド名一覧</td>
+<td>実行のたびに証跡として返す項目の一覧。例はジョブID、実行したSQL、計算結果</td>
 </tr>
 <tr>
 <td><code>attester.resource</code></td>
 <td>任意</td>
-<td>証跡を判定する決定的なコードへの参照</td>
+<td>実行証跡を照合するプログラムの参照先。同じ入力に対して常に同じ判定を返す</td>
 </tr>
 <tr>
 <td><code>okf_version</code></td>
-<td>ルート目次</td>
-<td>例は <code>"0.3"</code>。引用符で囲った文字列。宣言を推奨</td>
+<td>ルートの目次のみ</td>
+<td>適用するOKFのバージョン。<code>"0.3"</code> のように引用符で囲む。記載を推奨</td>
 </tr>
 <tr>
 <td><code>license</code></td>
-<td>ルート目次</td>
-<td>バンドルのライセンスを示すSPDX式またはファイルへのパス</td>
+<td>ルートの目次のみ</td>
+<td>バンドルのライセンスを示すSPDX式またはライセンスファイルのパス</td>
 </tr>
 </tbody>
 </table></div>
-<p>ルートの <code>index.md</code> には <code>title</code>、<code>description</code>、拡張キーも書けます。これらは個別のコンセプトに継承されません。下位の目次とすべての <code>log.md</code> にフロントマターは付けません。</p></section><section id="glossary"><h2>用語集</h2><div class="tabwrap"><table>
+<p>ルートの <code>index.md</code> には、このほかに <code>title</code>、<code>description</code>、独自の拡張キーを指定してもかまいません。ここで指定した値はバンドル全体に適用され、個々のコンセプトには継承されません。サブディレクトリの <code>index.md</code> と、すべての <code>log.md</code> にはフロントマターを付けません。</p></section><section id="glossary"><h2>用語集</h2><div class="tabwrap"><table>
 <thead>
 <tr>
 <th>用語</th>
@@ -184,56 +185,72 @@
 </thead>
 <tbody>
 <tr>
-<td>Knowledge Bundle</td>
-<td>独立して配布できるディレクトリ一式</td>
+<td>Knowledge Bundle（バンドル）</td>
+<td>文書や関連ファイルをディレクトリ単位で配布するためにまとめたもの</td>
 </tr>
 <tr>
-<td>Bundle root</td>
-<td>バンドルの最上位。先頭が <code>/</code> の内部参照の起点</td>
+<td>Bundle root（バンドルのルート）</td>
+<td>バンドルの最上位ディレクトリ。先頭が <code>/</code> の内部パスはここからたどる</td>
 </tr>
 <tr>
-<td>Concept / Concept ID</td>
-<td>知識の単位と、相対パスから末尾の <code>.md</code> を除いたID</td>
+<td>Concept（コンセプト）</td>
+<td>1つの文書にまとめた知識の単位</td>
 </tr>
 <tr>
-<td>Frontmatter / Body</td>
-<td>ファイル冒頭のYAMLメタデータと、その後のMarkdown本文</td>
+<td>Concept ID（コンセプトID）</td>
+<td>ルートを起点とする文書の相対パスから拡張子 <code>.md</code> を取り除いたもの</td>
 </tr>
 <tr>
-<td>Asset</td>
-<td>画像、CSV、コードなどバンドル内のMarkdown以外のファイル</td>
+<td>Frontmatter（フロントマター）</td>
+<td>ファイルの先頭にYAMLで記述するメタデータ</td>
+</tr>
+<tr>
+<td>Body（本文）</td>
+<td>フロントマターの後に続くMarkdownの文章や表、コードなど</td>
+</tr>
+<tr>
+<td>Asset（アセット）</td>
+<td>バンドル内の画像やCSV、コードなど、拡張子が <code>.md</code> 以外のファイル</td>
 </tr>
 <tr>
 <td>Producer / Consumer</td>
-<td>知識を書き出す側と、読み取って利用する側</td>
+<td>バンドルの作り手と読み手。どちらも人やプログラムが担う</td>
 </tr>
 <tr>
-<td>Provenance</td>
-<td>コンセプトの元になった資料や調査範囲</td>
+<td>Provenance（出典）</td>
+<td>コンセプトのもとになった資料や調査範囲</td>
 </tr>
 <tr>
 <td>Credibility signal</td>
-<td>出典の利用状況や更新日など、信頼性を判断する材料</td>
+<td>資料の利用状況や更新日時など、出典の信頼性を判断する手がかり</td>
 </tr>
 <tr>
 <td>Actor</td>
-<td>作成者や確認者。例は <code>human:aoi</code>、<code>team:qa</code>、<code>process:ci</code>、<code>tool/1.0</code></td>
+<td>作成や確認を行った人、組織、処理などを識別する文字列。例は <code>human:aoi</code>、<code>team:qa</code>、<code>process:ci</code>、<code>tool/1.0</code></td>
 </tr>
 <tr>
-<td>Trust tier</td>
-<td>最終変更と同時刻以降の有効な確認記録から導く信頼段階</td>
+<td>Trust tier（信頼段階）</td>
+<td>現在の内容を誰が確認したかに応じて、読み手が判定する信頼の度合い</td>
 </tr>
 <tr>
-<td>Freshness</td>
-<td>見直し期限に達しているかどうか</td>
+<td>Freshness（鮮度）</td>
+<td>文書の見直し期限を迎えているかどうか</td>
 </tr>
 <tr>
 <td>Attested Computation</td>
-<td>ある値の承認済み計算方法を独立して記述する種類</td>
+<td>承認済みの計算方法を記述するコンセプト</td>
 </tr>
 <tr>
-<td>Executor / Receipt / Attester</td>
-<td>計算の実行手段、その証跡、証跡を検査するコード</td>
+<td>Executor</td>
+<td>計算を実行して証跡を返すコードや手順</td>
+</tr>
+<tr>
+<td>Receipt（実行証跡）</td>
+<td>計算を実行したときに残す記録。実行したSQLや計算結果など</td>
+</tr>
+<tr>
+<td>Attester</td>
+<td>実行証跡を調べて、指定の方法で計算したか、表示する値が実行結果と一致するかを判定するプログラム</td>
 </tr>
 </tbody>
 </table></div></section><section id="spec"><h2>仕様を原文で確かめる</h2><div class="tabwrap"><table>
@@ -273,23 +290,27 @@
 <td>損益計算書の例と過去の変更点</td>
 </tr>
 </tbody>
-</table></div></section><section id="version"><h2>バージョンと移行</h2><ul>
-<li><strong>v0.1 → v0.2</strong>　古い <code>timestamp</code> や <code># Citations</code> を見つけたら、<a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md#L929">付録B</a>と照らして日時の意味と出典を確認します。</li>
-<li><strong>v0.2 → v0.3</strong>　先頭が <code>/</code> でないパス項目は記述元のディレクトリから解決します。0.2以前または版宣言なしで解決できなかった場合はルートからの再試行が許されます。信頼段階には最後の意味変更より前の確認を含めません。</li>
-<li><strong>1.0未満の更新</strong>　マイナー版にも破壊的変更があり得ます。採用版と差分を確認し、リンク先と信頼段階を再テストしましょう。</li>
-</ul></section><section id="faq"><h2>よくある質問</h2><h3>すべてのMarkdownにフロントマターが必要ですか？</h3>
-<p>いいえ。種類を持たないMarkdownはコンセプトの対象外です。検査時に警告が出る場合があります。<a href="lesson-06.html">適合条件の実習</a>で確認できます。</p>
-<h3>最新の確認が自動処理なら、人の確認は無効ですか？</h3>
-<p>意味の変更以降に個人の確認が1件でもあれば <code>human-reviewed</code> です。直近の1件だけで判断しません。<a href="lesson-08.html">確認履歴の演習</a>を参照してください。</p>
+</table></div></section><section id="version"><h2>バージョンと移行</h2><h3>v0.1からv0.2へ</h3>
+<p>更新日時は <code>timestamp</code> から <code>generated.at</code> に変わりました。出典は本文の <code># Citations</code> 節からフロントマターの <code>sources</code> に移りました。旧形式の読み方は<a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md#L929">付録B</a>を参照してください。</p>
+<h3>v0.2からv0.3へ</h3>
+<p>移行時には、次の2点を確認します。</p>
+<ul>
+<li><strong>パスの起点</strong>　先頭が <code>/</code> でない内部パスは、記述したファイルのあるディレクトリからたどります。v0.2以前のバンドルやバージョンの記載がないバンドルで、フロントマターに書かれたパスの参照先が見つからない場合は、バンドルのルートから探し直してもかまいません。</li>
+<li><strong>信頼段階</strong>　最後に文書の意味が変わった時刻より前の確認記録は、判定に含めません。同じ文書でも、移行後に信頼段階が下がることがあります。</li>
+</ul>
+<p>v1.0未満では、マイナーバージョンの更新でも互換性が失われる場合があります。移行の前に仕様の変更点を確認し、リンク先や信頼段階をテストしてください。</p></section><section id="faq"><h2>よくある質問</h2><h3>すべてのMarkdownファイルにフロントマターが必要ですか？</h3>
+<p>いいえ。フロントマターがない文書や <code>type</code> を指定していない文書は、コンセプトとして扱いません。<a href="lesson-06.html">第6章の実習</a>では、このような文書が含まれているときに検証ツールが出す警告を確認します。</p>
+<h3>担当者の確認後に自動チェックが入ると、信頼段階は下がりますか？</h3>
+<p>下がりません。最後に内容を変更した時刻以降に、担当者が確認した記録が1件でもあれば <code>human-reviewed</code> です。<a href="lesson-08.html">第8章</a>では、改訂と確認の順序を時系列で追います。</p>
 <h3>公式のエージェントやBigQueryの契約が必要ですか？</h3>
-<p>基本の読み書きと本教材のPython実習には不要です。上流のBigQueryから自動生成する例には別途設定と費用の確認が必要です。</p>
-<h3>計算の実行検証に成功すれば、定義は最新ですか？</h3>
-<p>別々に判断します。<a href="lesson-09.html">第9章の実習</a>では指定の計算と表示値の一致を確認します。定義の見直し期限や、元データの妥当性も個別に調べます。</p></section><section id="samples"><h2>サンプルコードと公式資料</h2><ul>
+<p>この教材のPython実習や、OKFの基本的な読み書きには不要です。公式リポジトリのエージェントを使ってBigQueryから文書を自動生成する場合は、認証や課金の設定と利用料金を事前に確認してください。</p>
+<h3>実行結果の照合に成功したら、計算の定義も最新だと判断してよいですか？</h3>
+<p>いいえ。<a href="lesson-09.html">第9章の実習</a>で照合するのは、指定のSQLを実行したか、表示する金額が実行結果と一致するかの2点です。定義の見直し期限や元データの妥当性は、別途確認します。</p></section><section id="samples"><h2>サンプルコードと公式資料</h2><ul>
 <li><a href="https://github.com/dev-kossy/open-knowledge-format-ja/blob/main/scripts/demo.py">コンセプトの走査と生成</a> · <a href="lab.html#file-aoba/tools/run.py">SQLiteでの実行</a> · <a href="lab.html#file-aoba/tools/attest.py">照合処理</a></li>
 <li><a href="lab.html#file-retry/index.md">総合演習の解答</a> · <a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/skills/okf-generate/scripts/validate.py">公式の検証ツール</a></li>
 <li><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md">参照版の公式仕様</a> · <a href="https://github.com/open-knowledge-format/open-knowledge-format">公式リポジトリの最新版</a></li>
 </ul>
-<p>このガイドは参照コミット <code>dfef2d1</code> の仕様に基づく非公式の日本語解説です。例題、設計例、確認問題は教材独自の内容です。</p></section></article></div></main>
+<p>このガイドは、公式リポジトリのコミット <code>dfef2d1</code> に収録された仕様をもとにした非公式の日本語解説です。例題、設計例、確認問題は教材用に作成しました。</p></section></article></div></main>
 <footer><div class="wrap"><span>OKF 日本語ガイド <small>非公式教材 · v0.3</small></span><a href="https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/SPEC.md">公式仕様 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/dev-kossy/open-knowledge-format-ja">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>
 <dialog id="lookup" aria-label="サイト内検索"><div class="look"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type="search" placeholder="キーワードで検索…" aria-label="キーワード"><button aria-label="閉じる"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="results" aria-live="polite"></div></dialog>
 </body></html>
